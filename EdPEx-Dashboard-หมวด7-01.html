@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analytics Dashboard ตัวชี้วัด EdPEx หมวด 7 — คณะวิทยาการจัดการ มรภ.สุรินทร์</title>
+<script type="text/javascript" nonce="a27482fc09ae48eebe4e8a80131" src="//local.adguard.org?ts=1796780788313&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;css=1&amp;js=1&amp;gcss=1&amp;rel=1&amp;rji=1"></script>
+<script type="text/javascript" nonce="a27482fc09ae48eebe4e8a80131" src="//local.adguard.org?ts=1796780788313&amp;name=AdGuard%20Assistant%20%28Beta%29&amp;name=Web%20of%20Trust%20%28Beta%29&amp;name=AdGuard%20Extra%20%28Beta%29&amp;type=user-script"></script><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f2f1fc;
+  --card:#ffffff;
+  --tx:#1e1b4b;
+  --mut:#64618a;
+  --bd:#e2dff5;
+  --bar:#a5b4fc;
+  --bar2:#6d28d9;
+  --ac:#5b21b6;
+  --tg:#e11d48;
+  --ok:#059669;
+  --bad:#e11d48;
+  --bgb:#f3e8ff;
+  --bgt:#5b21b6;
+  --chip-on-bg:linear-gradient(135deg,#5b21b6,#7c3aed);
+  --chip-on-tx:#ffffff;
+  --chip-on-bd:#5b21b6;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#120f24;
+    --card:#1c1736;
+    --tx:#f3f2ff;
+    --mut:#a8a3cc;
+    --bd:#312959;
+    --bar:#6366f1;
+    --bar2:#a78bfa;
+    --ac:#c4b5fd;
+    --tg:#fb7185;
+    --ok:#34d399;
+    --bad:#fb7185;
+    --bgb:#2e1e54;
+    --bgt:#c4b5fd;
+    --chip-on-bg:linear-gradient(135deg,#7c3aed,#8b5cf6);
+    --chip-on-tx:#ffffff;
+    --chip-on-bd:#a78bfa;
+  }
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Sarabun',system-ui,sans-serif}
+header{
+  background:linear-gradient(135deg,#4c1d95,#6d28d9,#7c3aed);
+  color:#fff;
+  padding:24px max(20px,calc((100% - 1360px)/2)) 18px;
+  border-bottom:4px solid #a78bfa;
+  margin-bottom:14px;
+  box-shadow:0 4px 14px rgba(91,33,182,.18);
+}
+h1{margin:0;font-size:26px;letter-spacing:.2px;font-weight:700}
+header p{margin:6px 0 0;color:#ede9fe;font-size:13.5px}
+
+.kpis{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;
+  max-width:1400px;
+  margin:10px auto;
+  padding:0 20px;
+}
+.kpi{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:12px 16px;
+  box-shadow:0 2px 8px rgba(91,33,182,.06);
+  border-top:4px solid var(--bar2);
+}
+.kpi.k-all{border-top-color:#2563eb}
+.kpi.k-all b{color:#2563eb}
+.kpi.k-has{border-top-color:#7c3aed}
+.kpi.k-has b{color:#6d28d9}
+.kpi.k-ok{border-top-color:#10b981}
+.kpi.k-ok b{color:#059669}
+.kpi.k-no{border-top-color:#f43f5e}
+.kpi.k-no b{color:#e11d48}
+.kpi.k-nd{border-top-color:#f59e0b}
+.kpi.k-nd b{color:#d97706}
+.kpi b{font-size:28px;display:block;line-height:1.15;margin-bottom:2px}
+.kpi span{font-size:13px;color:var(--mut);font-weight:600}
+
+.bar{
+  max-width:1400px;
+  margin:12px auto;
+  padding:0 20px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  align-items:center;
+}
+.chip{
+  border:1px solid var(--bd);
+  background:var(--card);
+  color:var(--tx);
+  padding:6px 14px;
+  border-radius:99px;
+  cursor:pointer;
+  font:inherit;
+  font-size:13px;
+  transition:all .15s ease;
+}
+.chip:hover{border-color:#7c3aed;background:#f5f3ff}
+.chip.on{
+  background:var(--chip-on-bg);
+  color:var(--chip-on-tx);
+  border-color:var(--chip-on-bd);
+  font-weight:600;
+  box-shadow:0 2px 6px rgba(109,40,217,.25);
+}
+
+main{max-width:1400px;margin:auto;padding:0 20px 44px}
+h2{
+  font-size:18px;
+  margin:26px 0 12px;
+  padding-bottom:6px;
+  color:var(--ac);
+  border-bottom:2px solid #8b5cf6;
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:12px 14px;
+  position:relative;
+  box-shadow:0 2px 8px rgba(91,33,182,.06);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(91,33,182,.13);
+}
+.card h3{margin:0 42px 4px 0;font-size:14.5px;line-height:1.38}
+.card h3 em{font-style:normal;color:var(--ac);font-weight:700}
+.meta{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:6px;margin-top:4px}
+.badge{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:34px;
+  border:1.5px solid #8b5cf6;
+  background:var(--bgb);
+  color:var(--bgt);
+  border-radius:8px;
+  text-align:center;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.1;
+  padding:3px 0;
+}
+.badge i{display:block;font-style:normal;font-size:15px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--tx);font-family:inherit}
+.st{font-weight:700;font-size:12px}
+.st.ok{color:var(--ok)}
+.st.no{color:var(--bad)}
+.cat{display:flex;gap:6px;margin:14px 0 10px}
+.cat div{
+  flex:1;
+  text-align:center;
+  border-radius:8px;
+  padding:12px 4px;
+  border:1px solid var(--bd);
+  background:#faf9ff;
+  font-size:12.5px;
+}
+.cat b{display:block;font-size:15px;margin-top:2px}
+details{
+  margin-top:28px;
+  font-size:13.5px;
+  color:var(--mut);
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:14px 18px;
+}
+details summary{cursor:pointer;font-weight:700;color:var(--ac)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Analytics Dashboard ตัวชี้วัด EdPEx หมวด 7 (ผลลัพธ์) ปี พ.ศ. 2566–2569</h1>
+  <p>คณะวิทยาการจัดการ มหาวิทยาลัยราชภัฏสุรินทร์ · แท่งสีม่วงเข้ม = ผลปีล่าสุดที่มีข้อมูล · เส้นประสีชมพูแดง = ค่าเป้าหมาย · ลูกศรขึ้น ↑ = ยิ่งสูงยิ่งดี, ลูกศรลง ↓ = ยิ่งต่ำยิ่งดี</p>
+</header>
+<div class="kpis" id="kpis"></div>
+<div class="bar" id="filters"></div>
+<main id="main"></main>
+
+<script>
+const YR = ['2566', '2567', '2568', '2569'];
+
+const D = [
+  // 7.1ก(1) ด้านผู้เรียนและการเรียนรู้
+  {"id": "7.1ก(1)-1.1", "name": "จำนวนผู้เรียนเข้าใหม่ ระดับปริญญาตรี ภาคปกติ ชั้นปีที่ 1", "unit": "คน", "target": 250, "vals": [241, 253, 251, 322], "owner": "ด้านการจัดการศึกษา (ป.ตรี ภาคปกติ)", "low": false, "sec": "7.1ก(1)", "cat": false},
+  {"id": "7.1ก(1)-1.2", "name": "จำนวนผู้เรียนเข้าใหม่ ระดับปริญญาตรี ภาคพิเศษ ชั้นปีที่ 1", "unit": "คน", "target": 30, "vals": [25, 24, 38, 16], "owner": "ด้านการจัดการศึกษา (ป.ตรี ภาคพิเศษ)", "low": false, "sec": "7.1ก(1)", "cat": false},
+  {"id": "7.1ก(1)-1.3", "name": "จำนวนผู้เรียนเข้าใหม่ ระดับปริญญาตรี รวมชั้นปีที่ 1", "unit": "คน", "target": 280, "vals": [266, 277, 289, 338], "owner": "ด้านการจัดการศึกษา (รวม ป.ตรี)", "low": false, "sec": "7.1ก(1)", "cat": false},
+  {"id": "7.1ก(1)-1.4", "name": "จำนวนผู้เรียนเข้าใหม่ ระดับบัณฑิตศึกษา ปริญญาโท", "unit": "คน", "target": 10, "vals": [13, 7, 12, 7], "owner": "ด้านบัณฑิตศึกษา (ป.โท)", "low": false, "sec": "7.1ก(1)", "cat": false},
+  {"id": "7.1ก(1)-1.5", "name": "จำนวนผู้เรียนเข้าใหม่ ระดับบัณฑิตศึกษา ปริญญาเอก", "unit": "คน", "target": 2, "vals": [0, 0, 0, 0], "owner": "ด้านบัณฑิตศึกษา (ป.เอก)", "low": false, "sec": "7.1ก(1)", "cat": false},
+  {"id": "7.1ก(1)-1.6", "name": "จำนวนผู้เรียนเข้าใหม่ ระดับบัณฑิตศึกษา รวมทั้งหมด", "unit": "คน", "target": 12, "vals": [13, 7, 12, 7], "owner": "ด้านบัณฑิตศึกษา (รวม)", "low": false, "sec": "7.1ก(1)", "cat": false},
+  {"id": "7.1ก(1)-2.1", "name": "ร้อยละของหลักสูตรที่มีการปรับปรุง", "unit": "ร้อยละ", "target": 100, "vals": [null, 100, 100, null], "owner": "คุณภาพการจัดการเรียนรู้และสมรรถนะผู้เรียน", "low": false, "sec": "7.1ก(1)", "cat": false},
+  {"id": "7.1ก(1)-2.2", "name": "ร้อยละของนักศึกษาที่ผ่านการทดสอบภาษาอังกฤษ Exit Exam", "unit": "ร้อยละ", "target": 80, "vals": [98.3, 99.5, 99.5, null], "owner": "คุณภาพการจัดการเรียนรู้และสมรรถนะผู้เรียน", "low": false, "sec": "7.1ก(1)", "cat": false},
+  {"id": "7.1ก(1)-2.3", "name": "ร้อยละของนักศึกษาที่ผ่านการทดสอบสมรรถนะดิจิทัล", "unit": "ร้อยละ", "target": 80, "vals": [100, 100, 100, null], "owner": "คุณภาพการจัดการเรียนรู้และสมรรถนะผู้เรียน", "low": false, "sec": "7.1ก(1)", "cat": false},
+  {"id": "7.1ก(1)-2.4", "name": "ผลประเมินการฝึกประสบการณ์วิชาชีพ / สหกิจศึกษา", "unit": "ร้อยละ", "target": 80, "vals": [100, 100, 98.06, null], "owner": "คุณภาพการจัดการเรียนรู้และสมรรถนะผู้เรียน", "low": false, "sec": "7.1ก(1)", "cat": false},
+
+  // 7.1ก(2) ด้านการคงอยู่และคุณภาพบัณฑิต
+  {"id": "7.1ก(2)-1.1", "name": "อัตราการคงอยู่ของนักศึกษา (ชั้นปีที่ 1 → ชั้นปีที่ 2)", "unit": "ร้อยละ", "target": 80, "vals": [80.45, 82.31, 86.85, null], "owner": "ด้านการคงอยู่ของผู้เรียน", "low": false, "sec": "7.1ก(2)", "cat": false},
+  {"id": "7.1ก(2)-1.2", "name": "อัตราการไม่คงอยู่ของนักศึกษา (ชั้นปีที่ 1 → ชั้นปีที่ 2)", "unit": "ร้อยละ", "target": 20, "vals": [19.55, 17.69, 13.15, null], "owner": "ด้านการคงอยู่ของผู้เรียน", "low": true, "sec": "7.1ก(2)", "cat": false},
+  {"id": "7.1ก(2)-5.1", "name": "ร้อยละบัณฑิตที่มีงานทำหลังจบการศึกษา", "unit": "ร้อยละ", "target": 75, "vals": [100, 100, 100, null], "owner": "ด้านคุณภาพบัณฑิตและความสำเร็จของผู้เรียน", "low": false, "sec": "7.1ก(2)", "cat": false},
+  {"id": "7.1ก(2)-5.2", "name": "จำนวนผู้ที่สำเร็จการศึกษาตามระยะเวลาที่กำหนด", "unit": "คน", "target": 80, "vals": [126, 127, 108, null], "owner": "ด้านคุณภาพบัณฑิตและความสำเร็จของผู้เรียน", "low": false, "sec": "7.1ก(2)", "cat": false},
+  {"id": "7.1ก(2)-5.3", "name": "จำนวนผลงานเชิงประจักษ์ของนักศึกษาที่ได้รับรางวัล/เผยแพร่ระดับชาติหรือนานาชาติ", "unit": "ชิ้น", "target": 20, "vals": [38, 41, 79, null], "owner": "ด้านคุณภาพบัณฑิตและความสำเร็จของผู้เรียน", "low": false, "sec": "7.1ก(2)", "cat": false},
+  {"id": "7.1ก(2)-5.4", "name": "ความพึงพอใจของผู้ใช้บัณฑิตที่มีต่อบัณฑิตตามกรอบคุณวุฒิ (TQF)", "unit": "ค่าเฉลี่ย", "target": 4.51, "vals": [4.76, 4.70, 4.65, null], "owner": "ด้านคุณภาพบัณฑิตและความสำเร็จของผู้เรียน", "low": false, "sec": "7.1ก(2)", "cat": false},
+
+  // 7.1ก(3) ด้านภาคีเครือข่ายและการพัฒนาชุมชนเชิงพื้นที่
+  {"id": "7.1ก(3)-1.1", "name": "ร้อยละของหลักสูตรที่เปิดโอกาสให้ชุมชน/ผู้ใช้บัณฑิต/องค์กรในพื้นที่ร่วมกำหนดทิศทาง", "unit": "ร้อยละ", "target": 80, "vals": [100, 100, 100, null], "owner": "ด้านการมีส่วนร่วมของภาคีเครือข่าย", "low": false, "sec": "7.1ก(3)", "cat": false},
+  {"id": "7.1ก(3)-1.2", "name": "จำนวนหลักสูตรที่มีการตกลงร่วมผลิตกับองค์กรภายนอก (Co-creation Learning)", "unit": "หลักสูตร", "target": 1, "vals": [1, 1, 1, null], "owner": "ด้านการมีส่วนร่วมของภาคีเครือข่าย", "low": false, "sec": "7.1ก(3)", "cat": false},
+  {"id": "7.1ก(3)-2.1", "name": "จำนวนความร่วมมือของภาคีเครือข่ายที่มีส่วนร่วมพัฒนาชุมชนและสังคมเชิงพื้นที่", "unit": "เครือข่าย", "target": 10, "vals": [null, null, 66, 26], "owner": "ด้านการพัฒนาชุมชนเชิงพื้นที่", "low": false, "sec": "7.1ก(3)", "cat": false},
+  {"id": "7.1ก(3)-2.2", "name": "จำนวนนวัตกรรมเพื่อการพัฒนาเชิงพื้นที่", "unit": "นวัตกรรม", "target": 10, "vals": [null, 8, 22, 9], "owner": "ด้านการพัฒนาชุมชนเชิงพื้นที่", "low": false, "sec": "7.1ก(3)", "cat": false},
+  {"id": "7.1ก(3)-2.3", "name": "ร้อยละของรายได้ที่เพิ่มขึ้นของครัวเรือนกลุ่มเป้าหมายโครงการยกระดับเศรษฐกิจฐานราก", "unit": "ร้อยละ", "target": 10, "vals": [null, 20, 25.38, null], "owner": "ด้านการพัฒนาชุมชนเชิงพื้นที่", "low": false, "sec": "7.1ก(3)", "cat": false},
+  {"id": "7.1ก(3)-2.4", "name": "จำนวนนวัตกรรมทางสังคม (Paradigm shift) ที่สามารถยกระดับคุณภาพชีวิตครัวเรือน", "unit": "นวัตกรรม", "target": 1, "vals": [null, 1, 1, 1], "owner": "ด้านการพัฒนาชุมชนเชิงพื้นที่", "low": false, "sec": "7.1ก(3)", "cat": false},
+
+  // 7.1ข(1) ด้านระบบสารสนเทศ KM นวัตกรรม และประสิทธิภาพกระบวนการ
+  {"id": "7.1ข(1)-1.1", "name": "จำนวนระบบการบริหารจัดการด้านสารสนเทศที่พัฒนาและนำมาใช้ในการปฏิบัติงาน", "unit": "ระบบ", "target": 1, "vals": [null, 3, 3, 3], "owner": "ด้านระบบสารสนเทศและนวัตกรรมองค์กร", "low": false, "sec": "7.1ข(1)", "cat": false},
+  {"id": "7.1ข(1)-1.2", "name": "จำนวนโครงการ/กิจกรรมการจัดการความรู้ (KM) ที่ดำเนินการ", "unit": "โครงการ", "target": 1, "vals": [null, 1, 1, 1], "owner": "ด้านการจัดการความรู้ (KM)", "low": false, "sec": "7.1ข(1)", "cat": false},
+  {"id": "7.1ข(1)-1.3", "name": "จำนวนนวัตกรรม/แนวปฏิบัติที่ดี/คู่มือ ที่ได้จากการปฏิบัติงานประจำปี", "unit": "เรื่อง", "target": 1, "vals": [null, 1, 4, null], "owner": "ด้านการจัดการความรู้ (KM)", "low": false, "sec": "7.1ข(1)", "cat": false},
+  {"id": "7.1ข(1)-1.4", "name": "ระดับความสำเร็จของการจัดการความรู้ (KM)", "unit": "ระดับ", "target": 5, "vals": [null, 5, 5, null], "owner": "ด้านการจัดการความรู้ (KM)", "low": false, "sec": "7.1ข(1)", "cat": false},
+  {"id": "7.1ข(1)-1.5", "name": "จำนวนโครงการบริการวิชาการที่นำองค์ความรู้ไปใช้และเกิดผลลัพธ์ตามเป้าหมาย", "unit": "โครงการ", "target": 1, "vals": [null, 12, 11, 9], "owner": "ด้านบริการวิชาการ", "low": false, "sec": "7.1ข(1)", "cat": false},
+  {"id": "7.1ข(1)-1.6", "name": "ร้อยละโครงการบริการวิชาการที่เกิดผลลัพธ์ (Outcome) ตามเป้าหมาย", "unit": "ร้อยละ", "target": 80, "vals": [null, 100, 100, 100], "owner": "ด้านบริการวิชาการ", "low": false, "sec": "7.1ข(1)", "cat": false},
+  {"id": "7.1ข(1)-2.1", "name": "อัตราการสำเร็จการศึกษาตามระยะเวลาที่กำหนด (กระบวนการจัดการศึกษา)", "unit": "ร้อยละ", "target": 70, "vals": [72.41, 67.91, 65.06, null], "owner": "กระบวนการจัดการศึกษา", "low": false, "sec": "7.1ข(1)", "cat": false},
+  {"id": "7.1ข(1)-2.2", "name": "จำนวนครั้งที่บทความหรือผลงานวิจัยของนักศึกษาถูกนำไปอ้างอิง (Citations)", "unit": "ครั้ง", "target": 1, "vals": [2, 3, 0, null], "owner": "กระบวนการพัฒนานักศึกษา", "low": false, "sec": "7.1ข(1)", "cat": false},
+  {"id": "7.1ข(1)-2.3", "name": "ผลงานวิจัยของนักศึกษาได้รับการเผยแพร่ (Publication)", "unit": "ชิ้น", "target": 10, "vals": [8, 13, 13, null], "owner": "กระบวนการพัฒนานักศึกษา", "low": false, "sec": "7.1ข(1)", "cat": false},
+  {"id": "7.1ข(1)-2.4", "name": "ร้อยละผลงานวิจัยที่นำไปใช้ประโยชน์", "unit": "ร้อยละ", "target": 50, "vals": [50, 50, 50, null], "owner": "กระบวนการวิจัย", "low": false, "sec": "7.1ข(1)", "cat": false},
+  {"id": "7.1ข(1)-2.5", "name": "จำนวนครั้งที่บทความหรือผลงานวิจัยของบุคลากรถูกนำไปอ้างอิง (Citations)", "unit": "ครั้ง", "target": 20, "vals": [45, 62, 55, null], "owner": "กระบวนการวิจัย", "low": false, "sec": "7.1ข(1)", "cat": false},
+  {"id": "7.1ข(1)-2.6", "name": "งบประมาณสนับสนุนการวิจัย (ทุน FF)", "unit": "บาท", "target": 2000000, "vals": [2054000, 1865000, 2844500, null], "owner": "กระบวนการวิจัย", "low": false, "sec": "7.1ข(1)", "cat": false},
+  {"id": "7.1ข(1)-2.7", "name": "ร้อยละรายการจัดซื้อจัดจ้างที่ดำเนินการแล้วเสร็จตามแผน/ระยะเวลาที่กำหนด", "unit": "ร้อยละ", "target": 90, "vals": [100, 100, 100, null], "owner": "กระบวนการสนับสนุน", "low": false, "sec": "7.1ข(1)", "cat": false},
+
+  // 7.1ข(2) ด้านความปลอดภัยและการเตรียมพร้อมต่อภาวะฉุกเฉิน
+  {"id": "7.1ข(2)-1.1", "name": "จำนวนกล้องวงจรปิด (CCTV) ที่ติดตั้งเพื่อเฝ้าระวังความปลอดภัย", "unit": "ตัว", "target": 50, "vals": [null, 52, 52, 52], "owner": "ด้านความปลอดภัยและภาวะฉุกเฉิน", "low": false, "sec": "7.1ข(2)", "cat": false},
+  {"id": "7.1ข(2)-1.2", "name": "ร้อยละของชั้นอาคารที่มีระบบ CCTV ครอบคลุมพื้นที่เสี่ยง", "unit": "ร้อยละ", "target": 100, "vals": [null, 100, 100, 100], "owner": "ด้านความปลอดภัยและภาวะฉุกเฉิน", "low": false, "sec": "7.1ข(2)", "cat": false},
+  {"id": "7.1ข(2)-1.3", "name": "การตรวจสอบความพร้อมของถังดับเพลิงและอุปกรณ์ป้องกันอัคคีภัย", "unit": "สถานะ", "target": "ดำเนินการ", "vals": [null, "ดำเนินการ", "ดำเนินการ", "ดำเนินการ"], "owner": "ด้านความปลอดภัยและภาวะฉุกเฉิน", "low": false, "sec": "7.1ข(2)", "cat": true},
+  {"id": "7.1ข(2)-1.4", "name": "การตรวจสอบความปลอดภัยของอาคาร สถานที่ และลิฟต์", "unit": "สถานะ", "target": "ดำเนินการ", "vals": [null, "ดำเนินการ", "ดำเนินการ", "ดำเนินการ"], "owner": "ด้านความปลอดภัยและภาวะฉุกเฉิน", "low": false, "sec": "7.1ข(2)", "cat": true},
+  {"id": "7.1ข(2)-1.5", "name": "จำนวนเหตุการณ์ด้านความปลอดภัยที่กระทบต่อการใช้อาคาร/บริการ", "unit": "ครั้ง", "target": 0, "vals": [null, null, null, 2], "owner": "ด้านความปลอดภัยและภาวะฉุกเฉิน", "low": true, "sec": "7.1ข(2)", "cat": false},
+  {"id": "7.1ข(2)-1.6", "name": "ร้อยละของเหตุการณ์ด้านความปลอดภัยที่ได้รับการแก้ไขและกำหนดมาตรการป้องกัน", "unit": "ร้อยละ", "target": 100, "vals": [null, null, null, 100], "owner": "ด้านความปลอดภัยและภาวะฉุกเฉิน", "low": false, "sec": "7.1ข(2)", "cat": false},
+  {"id": "7.1ข(2)-1.7", "name": "จำนวนแผน/แนวทาง/SOP สำหรับรองรับสถานการณ์ฉุกเฉินและศูนย์พักพิง", "unit": "ระบบ/ฉบับ", "target": 1, "vals": [null, null, null, 1], "owner": "ด้านความปลอดภัยและภาวะฉุกเฉิน", "low": false, "sec": "7.1ข(2)", "cat": false},
+
+  // 7.1ค ด้านการจัดการเครือข่ายอุปทานและทุนการศึกษา
+  {"id": "7.1ค-1.1", "name": "จำนวนภาคีเครือข่าย/คู่ความร่วมมือด้านการพัฒนาผู้เรียนและการฝึกประสบการณ์ทั้งหมด", "unit": "แห่ง", "target": 30, "vals": [null, null, 130, null], "owner": "ด้านการจัดการเครือข่ายอุปทาน", "low": false, "sec": "7.1ค", "cat": false},
+  {"id": "7.1ค-1.2", "name": "จำนวนแหล่งฝึกประสบการณ์วิชาชีพ", "unit": "แห่ง", "target": 30, "vals": [53, 37, 102, null], "owner": "ด้านการจัดการเครือข่ายอุปทาน", "low": false, "sec": "7.1ค", "cat": false},
+  {"id": "7.1ค-1.3", "name": "จำนวนแหล่งฝึกสหกิจศึกษา", "unit": "แห่ง", "target": 30, "vals": [null, null, 28, null], "owner": "ด้านการจัดการเครือข่ายอุปทาน", "low": false, "sec": "7.1ค", "cat": false},
+  {"id": "7.1ค-1.4", "name": "ร้อยละคู่ความร่วมมือที่ดำเนินงานบรรลุเป้าหมาย", "unit": "ร้อยละ", "target": 80, "vals": [100, 100, 98.06, null], "owner": "ด้านการจัดการเครือข่ายอุปทาน", "low": false, "sec": "7.1ค", "cat": false},
+  {"id": "7.1ค-2.1", "name": "จำนวนทุนการศึกษาที่นักศึกษาได้รับจากแหล่งทุนภายใน", "unit": "ทุน", "target": null, "vals": [29, 27, 37, 100], "owner": "ด้านการสนับสนุนทุนการศึกษา", "low": false, "sec": "7.1ค", "cat": false},
+  {"id": "7.1ค-2.2", "name": "มูลค่าทุนการศึกษาจากแหล่งทุนภายใน", "unit": "บาท", "target": null, "vals": [112000, 526000, 54000, 936000], "owner": "ด้านการสนับสนุนทุนการศึกษา", "low": false, "sec": "7.1ค", "cat": false},
+  {"id": "7.1ค-2.3", "name": "จำนวนทุนการศึกษาที่ได้รับจากภาคีเครือข่าย/หน่วยงานภายนอก", "unit": "ทุน", "target": null, "vals": [1, 2, 2, 8], "owner": "ด้านการสนับสนุนทุนการศึกษา", "low": false, "sec": "7.1ค", "cat": false},
+  {"id": "7.1ค-2.4", "name": "มูลค่าทุนการศึกษาจากภาคีเครือข่าย/หน่วยงานภายนอก", "unit": "บาท", "target": null, "vals": [40000, 80000, 70000, 100500], "owner": "ด้านการสนับสนุนทุนการศึกษา", "low": false, "sec": "7.1ค", "cat": false},
+  {"id": "7.1ค-2.5", "name": "จำนวนนักศึกษาที่ได้รับทุนการศึกษาทั้งหมด", "unit": "คน", "target": null, "vals": [30, 29, 39, 108], "owner": "ด้านการสนับสนุนทุนการศึกษา", "low": false, "sec": "7.1ค", "cat": false},
+  {"id": "7.1ค-2.6", "name": "มูลค่าทุนการศึกษารวมที่นักศึกษาได้รับ", "unit": "บาท", "target": null, "vals": [152000, 606000, 124000, 1036500], "owner": "ด้านการสนับสนุนทุนการศึกษา", "low": false, "sec": "7.1ค", "cat": false},
+
+  // 7.2ก(1) ด้านความพึงพอใจของผู้เรียนและลูกค้า
+  {"id": "7.2ก(1)-4.1", "name": "ความพึงพอใจของนักศึกษาระดับปริญญาตรี ต่อการจัดการเรียนการสอน", "unit": "ร้อยละ", "target": 80, "vals": [93.4, 94.4, 92.37, null], "owner": "ระดับคณะ (นักศึกษา ป.ตรี)", "low": false, "sec": "7.2ก(1)", "cat": false},
+  {"id": "7.2ก(1)-4.2", "name": "ความพึงพอใจของนักศึกษาระดับบัณฑิตศึกษา ต่อการจัดการเรียนการสอน", "unit": "ค่าเฉลี่ย", "target": 4.51, "vals": [5.00, 5.00, 5.00, null], "owner": "ระดับคณะ (นักศึกษาบัณฑิตศึกษา)", "low": false, "sec": "7.2ก(1)", "cat": false},
+  {"id": "7.2ก(1)-4.3", "name": "ความพึงพอใจของนักศึกษาระดับปริญญาตรี ต่ออาจารย์ที่ปรึกษา", "unit": "ร้อยละ", "target": 80, "vals": [93.0, 93.33, 93.91, null], "owner": "ระดับคณะ (นักศึกษา ป.ตรี)", "low": false, "sec": "7.2ก(1)", "cat": false},
+  {"id": "7.2ก(1)-4.4", "name": "ความพึงพอใจของนักศึกษาระดับบัณฑิตศึกษา ต่ออาจารย์ที่ปรึกษา", "unit": "ค่าเฉลี่ย", "target": 4.51, "vals": [5.00, 5.00, 4.95, null], "owner": "ระดับคณะ (นักศึกษาบัณฑิตศึกษา)", "low": false, "sec": "7.2ก(1)", "cat": false},
+  {"id": "7.2ก(1)-4.5", "name": "ความพึงพอใจของนักศึกษาระดับปริญญาตรี ต่อสิ่งสนับสนุนการเรียนรู้/การให้บริการ", "unit": "ร้อยละ", "target": 80, "vals": [90.73, 92.1, 92.98, null], "owner": "ระดับคณะ (นักศึกษา ป.ตรี)", "low": false, "sec": "7.2ก(1)", "cat": false},
+  {"id": "7.2ก(1)-4.6", "name": "ความพึงพอใจของนักศึกษาระดับบัณฑิตศึกษา ต่อสิ่งสนับสนุนการเรียนรู้/การให้บริการ", "unit": "ค่าเฉลี่ย", "target": 4.51, "vals": [4.45, 5.00, 5.00, null], "owner": "ระดับคณะ (นักศึกษาบัณฑิตศึกษา)", "low": false, "sec": "7.2ก(1)", "cat": false},
+  {"id": "7.2ก(1)-4.7", "name": "ความพึงพอใจของผู้ใช้บัณฑิต ต่อคุณภาพบัณฑิต (ระดับคณะ)", "unit": "ค่าเฉลี่ย", "target": 4.51, "vals": [4.76, 4.70, 4.82, null], "owner": "ระดับคณะ (ผู้ใช้บัณฑิต)", "low": false, "sec": "7.2ก(1)", "cat": false},
+  {"id": "7.2ก(1)-1.1", "name": "ความพึงพอใจต่อการจัดการเรียนการสอน : สาขาบริหารธุรกิจ", "unit": "ค่าเฉลี่ย", "target": 4.51, "vals": [null, 4.30, 4.78, null], "owner": "หลักสูตรบริหารธุรกิจ", "low": false, "sec": "7.2ก(1)", "cat": false},
+  {"id": "7.2ก(1)-1.2", "name": "ความพึงพอใจต่อการจัดการเรียนการสอน : สาขาการตลาด/การตลาดสมัยใหม่", "unit": "ค่าเฉลี่ย", "target": 4.51, "vals": [null, null, 4.21, null], "owner": "หลักสูตรการตลาด/การตลาดสมัยใหม่", "low": false, "sec": "7.2ก(1)", "cat": false},
+  {"id": "7.2ก(1)-1.3", "name": "ความพึงพอใจต่อการจัดการเรียนการสอน : สาขาเทคโนโลยีดิจิทัลธุรกิจ", "unit": "ค่าเฉลี่ย", "target": 4.51, "vals": [null, 4.72, 4.52, null], "owner": "หลักสูตรเทคโนโลยีดิจิทัลธุรกิจ", "low": false, "sec": "7.2ก(1)", "cat": false},
+  {"id": "7.2ก(1)-1.4", "name": "ความพึงพอใจต่อการจัดการเรียนการสอน : สาขาการจัดการโลจิสติกส์", "unit": "ค่าเฉลี่ย", "target": 4.51, "vals": [4.60, 4.65, 4.67, null], "owner": "หลักสูตรการจัดการโลจิสติกส์", "low": false, "sec": "7.2ก(1)", "cat": false},
+  {"id": "7.2ก(1)-1.5", "name": "ความพึงพอใจต่อการจัดการเรียนการสอน : สาขาการจัดการท่องเที่ยวและโรงแรม", "unit": "ค่าเฉลี่ย", "target": 4.51, "vals": [null, null, 4.55, null], "owner": "หลักสูตรการจัดการท่องเที่ยวและโรงแรม", "low": false, "sec": "7.2ก(1)", "cat": false},
+  {"id": "7.2ก(1)-1.6", "name": "ความพึงพอใจต่อการจัดการเรียนการสอน : สาขาบัญชีบัณฑิต 4 ปี", "unit": "ค่าเฉลี่ย", "target": 4.51, "vals": [4.49, 4.75, 4.85, null], "owner": "หลักสูตรบัญชีบัณฑิต 4 ปี", "low": false, "sec": "7.2ก(1)", "cat": false},
+  {"id": "7.2ก(1)-1.7", "name": "ความพึงพอใจต่อการจัดการเรียนการสอน : สาขานิเทศศาสตร์", "unit": "ค่าเฉลี่ย", "target": 4.51, "vals": [null, null, 4.82, null], "owner": "หลักสูตรนิเทศศาสตร์", "low": false, "sec": "7.2ก(1)", "cat": false},
+
+  // 7.2ก(2) ด้านความผูกพันของผู้เรียนและลูกค้า
+  {"id": "7.2ก(2)-1.1", "name": "ร้อยละการเข้าร่วมกิจกรรมพัฒนานักศึกษา", "unit": "ร้อยละ", "target": 100, "vals": [100, 100, 100, null], "owner": "ด้านความผูกพันของผู้เรียน", "low": false, "sec": "7.2ก(2)", "cat": false},
+  {"id": "7.2ก(2)-1.2", "name": "จำนวนคู่ความร่วมมือ (สถานประกอบการ/ผู้ใช้บัณฑิต) ที่ร่วมดำเนินงานต่อเนื่อง", "unit": "แห่ง", "target": 30, "vals": [53, 37, 130, null], "owner": "ด้านความผูกพันของภาคี/สถานประกอบการ", "low": false, "sec": "7.2ก(2)", "cat": false},
+
+  // 7.3ก(1) ด้านขีดความสามารถและอัตรากำลังบุคลากร
+  {"id": "7.3ก(1)-1.1", "name": "จำนวนบุคลากรสายวิชาการทั้งหมด", "unit": "คน", "target": null, "vals": [null, 57, 55, 56], "owner": "ด้านอัตรากำลังสายวิชาการ", "low": false, "sec": "7.3ก(1)", "cat": false},
+  {"id": "7.3ก(1)-1.2", "name": "ร้อยละบุคลากรสายวิชาการที่มีคุณวุฒิปริญญาเอก", "unit": "ร้อยละ", "target": null, "vals": [null, 42.11, 47.27, 44.64], "owner": "ด้านคุณวุฒิบุคลากรสายวิชาการ", "low": false, "sec": "7.3ก(1)", "cat": false},
+  {"id": "7.3ก(1)-1.3", "name": "ร้อยละบุคลากรสายวิชาการที่มีตำแหน่งทางวิชาการ", "unit": "ร้อยละ", "target": null, "vals": [null, 45.61, 49.09, 48.21], "owner": "ด้านตำแหน่งทางวิชาการ", "low": false, "sec": "7.3ก(1)", "cat": false},
+  {"id": "7.3ก(1)-1.4", "name": "จำนวนบุคลากรสายวิชาการระดับผู้ช่วยศาสตราจารย์ (ผศ.)", "unit": "คน", "target": null, "vals": [null, 25, 26, 26], "owner": "ด้านตำแหน่งทางวิชาการ", "low": false, "sec": "7.3ก(1)", "cat": false},
+  {"id": "7.3ก(1)-1.5", "name": "จำนวนบุคลากรสายวิชาการระดับรองศาสตราจารย์ (รศ.)", "unit": "คน", "target": null, "vals": [null, 1, 1, 1], "owner": "ด้านตำแหน่งทางวิชาการ", "low": false, "sec": "7.3ก(1)", "cat": false},
+  {"id": "7.3ก(1)-1.6", "name": "จำนวนบุคลากรสายสนับสนุนที่เข้าสู่ตำแหน่งที่สูงขึ้น", "unit": "คน", "target": null, "vals": [null, null, null, 4], "owner": "ด้านขีดความสามารถสายสนับสนุน", "low": false, "sec": "7.3ก(1)", "cat": false},
+
+  // 7.3ก(3) ด้านความผูกพันและการคงอยู่ของบุคลากร
+  {"id": "7.3ก(3)-1.1", "name": "ค่าเฉลี่ยความผูกพันบุคลากรสายวิชาการ", "unit": "คะแนน", "target": 4.00, "vals": [null, null, 4.29, null], "owner": "ด้านความผูกพันของบุคลากร", "low": false, "sec": "7.3ก(3)", "cat": false},
+  {"id": "7.3ก(3)-1.2", "name": "ค่าเฉลี่ยความผูกพันบุคลากรสายสนับสนุน", "unit": "คะแนน", "target": 4.00, "vals": [null, null, 4.29, null], "owner": "ด้านความผูกพันของบุคลากร", "low": false, "sec": "7.3ก(3)", "cat": false},
+  {"id": "7.3ก(3)-1.3", "name": "จำนวนบุคลากรทั้งหมดของคณะ", "unit": "คน", "target": null, "vals": [79, 77, 76, 78], "owner": "ด้านอัตรากำลังรวม", "low": false, "sec": "7.3ก(3)", "cat": false},
+  {"id": "7.3ก(3)-1.4", "name": "อัตราการคงอยู่ของบุคลากรสายวิชาการ", "unit": "ร้อยละ", "target": 90, "vals": [100.0, 100.0, 96.36, 100.0], "owner": "ด้านการคงอยู่ของบุคลากร", "low": false, "sec": "7.3ก(3)", "cat": false},
+  {"id": "7.3ก(3)-1.5", "name": "อัตราการคงอยู่ของบุคลากรสายสนับสนุน", "unit": "ร้อยละ", "target": 90, "vals": [95.45, 100.0, 95.24, 100.0], "owner": "ด้านการคงอยู่ของบุคลากร", "low": false, "sec": "7.3ก(3)", "cat": false},
+  {"id": "7.3ก(3)-1.6", "name": "อัตราการลาออกของบุคลากรสายวิชาการ", "unit": "ร้อยละ", "target": 0, "vals": [0.0, 0.0, 3.64, 0.0], "owner": "ด้านการคงอยู่ของบุคลากร", "low": true, "sec": "7.3ก(3)", "cat": false},
+  {"id": "7.3ก(3)-1.7", "name": "อัตราการลาออกของบุคลากรสายสนับสนุน", "unit": "ร้อยละ", "target": 0, "vals": [4.55, 0.0, 4.76, 0.0], "owner": "ด้านการคงอยู่ของบุคลากร", "low": true, "sec": "7.3ก(3)", "cat": false},
+
+  // 7.3ก(4) ด้านการพัฒนาบุคลากร
+  {"id": "7.3ก(4)-1.1", "name": "จำนวนผู้สำเร็จการศึกษาระดับปริญญาเอกเพิ่มในปีนั้น", "unit": "คน", "target": 1, "vals": [0, 0, 1, null], "owner": "ด้านการพัฒนาบุคลากร", "low": false, "sec": "7.3ก(4)", "cat": false},
+  {"id": "7.3ก(4)-1.2", "name": "จำนวนบุคลากรสายสนับสนุนได้รับตำแหน่งชำนาญการเพิ่มในปีนั้น", "unit": "คน", "target": 1, "vals": [0, 0, 4, null], "owner": "ด้านการพัฒนาบุคลากร", "low": false, "sec": "7.3ก(4)", "cat": false},
+  {"id": "7.3ก(4)-1.3", "name": "จำนวนบุคลากรได้รับตำแหน่งทางวิชาการใหม่", "unit": "คน", "target": 1, "vals": [1, 1, 2, null], "owner": "ด้านการพัฒนาบุคลากร", "low": false, "sec": "7.3ก(4)", "cat": false},
+  {"id": "7.3ก(4)-1.4", "name": "ร้อยละบุคลากรที่ได้รับการพัฒนาตามแผน TRED", "unit": "ร้อยละ", "target": 100, "vals": [100, 100, 100, null], "owner": "ด้านการพัฒนาบุคลากร", "low": false, "sec": "7.3ก(4)", "cat": false},
+
+  // 7.4ก(1) ด้านการนำองค์กร
+  {"id": "7.4ก(1)-1.1", "name": "ร้อยละการรับรู้วิสัยทัศน์ พันธกิจ และค่านิยม", "unit": "ร้อยละ", "target": 100, "vals": [100, 100, 100, 100], "owner": "ด้านการนำองค์กร", "low": false, "sec": "7.4ก(1)", "cat": false},
+  {"id": "7.4ก(1)-1.2", "name": "ผลการประเมินคณบดี", "unit": "ร้อยละ", "target": 80, "vals": [86.43, 80.78, 85.92, null], "owner": "ด้านการนำองค์กร", "low": false, "sec": "7.4ก(1)", "cat": false},
+  {"id": "7.4ก(1)-1.3", "name": "จำนวนช่องทางการสื่อสารองค์กร", "unit": "ช่องทาง", "target": 3, "vals": [4, 4, 5, null], "owner": "ด้านการสื่อสารองค์กร", "low": false, "sec": "7.4ก(1)", "cat": false},
+  {"id": "7.4ก(1)-1.4", "name": "จำนวนสื่อประชาสัมพันธ์ในรูปแบบออนไลน์", "unit": "ชิ้น", "target": 200, "vals": [180, 210, 250, null], "owner": "ด้านการสื่อสารองค์กร", "low": false, "sec": "7.4ก(1)", "cat": false},
+  {"id": "7.4ก(1)-1.5", "name": "ความพึงพอใจต่อการนำองค์กรของผู้บริหาร (รายงานผลปี 2569)", "unit": "ร้อยละ", "target": 80, "vals": [null, null, null, null], "owner": "ด้านการนำองค์กร", "low": false, "sec": "7.4ก(1)", "cat": false},
+  {"id": "7.4ก(1)-1.6", "name": "บุคลากรที่รับรู้และมีส่วนร่วมต่อทิศทางองค์กร (รายงานผลปี 2569)", "unit": "ร้อยละ", "target": 80, "vals": [null, null, null, null], "owner": "ด้านการนำองค์กร", "low": false, "sec": "7.4ก(1)", "cat": false},
+
+  // 7.4ก(2) ด้านการกำกับดูแลองค์กร
+  {"id": "7.4ก(2)-1.1", "name": "ร้อยละการดำเนินงานตามแผนปฏิบัติราชการ", "unit": "ร้อยละ", "target": 100, "vals": [100, 100, 100, 100], "owner": "ด้านการกำกับดูแลองค์กร", "low": false, "sec": "7.4ก(2)", "cat": false},
+  {"id": "7.4ก(2)-1.2", "name": "ร้อยละการเบิกจ่ายงบประมาณตามแผน", "unit": "ร้อยละ", "target": 90, "vals": [86.70, 56.11, 81.40, 89.59], "owner": "ด้านการกำกับดูแลองค์กร", "low": false, "sec": "7.4ก(2)", "cat": false},
+  {"id": "7.4ก(2)-1.3", "name": "ร้อยละประเด็นความเสี่ยงที่ได้รับการจัดการตามแผน", "unit": "ร้อยละ", "target": 100, "vals": [100, 100, 100, 100], "owner": "ด้านการบริหารความเสี่ยง", "low": false, "sec": "7.4ก(2)", "cat": false},
+
+  // 7.4ก(3) ด้านกฎหมาย กฎระเบียบ และการรับรองคุณภาพ
+  {"id": "7.4ก(3)-1.1", "name": "ร้อยละการปฏิบัติตามกฎหมาย/ระเบียบที่เกี่ยวข้อง", "unit": "ร้อยละ", "target": 100, "vals": [100, 100, 100, null], "owner": "ด้านกฎหมายและกฎระเบียบ", "low": false, "sec": "7.4ก(3)", "cat": false},
+  {"id": "7.4ก(3)-1.2", "name": "ร้อยละหลักสูตรที่ผ่านการประเมินคุณภาพตามเกณฑ์", "unit": "ร้อยละ", "target": 100, "vals": [100, 100, 100, null], "owner": "ด้านการรับรองคุณภาพ", "low": false, "sec": "7.4ก(3)", "cat": false},
+  {"id": "7.4ก(3)-1.3", "name": "จำนวนประเด็นที่ควรปรับปรุง (AFI) จากการประเมินคุณภาพของหลักสูตร", "unit": "ประเด็น", "target": 0, "vals": [56, 49, 174, null], "owner": "ด้านการรับรองคุณภาพ", "low": true, "sec": "7.4ก(3)", "cat": false},
+  {"id": "7.4ก(3)-1.4", "name": "ร้อยละประเด็นที่ควรปรับปรุง (AFI) ที่ได้รับการดำเนินการปรับปรุง", "unit": "ร้อยละ", "target": 100, "vals": [100, 100, 100, null], "owner": "ด้านการรับรองคุณภาพ", "low": false, "sec": "7.4ก(3)", "cat": false},
+
+  // 7.4ก(4) & 7.4ก(5) ด้านจริยธรรมและการสร้างประโยชน์ให้สังคม
+  {"id": "7.4ก(4)-1.1", "name": "ร้อยละการขอจริยธรรมในมนุษย์ (โครงการวิจัยทุน FF)", "unit": "ร้อยละ", "target": 100, "vals": [null, 100, 100, 100], "owner": "ด้านจริยธรรมการวิจัย", "low": false, "sec": "7.4ก(4)", "cat": false},
+  {"id": "7.4ก(4)-1.2", "name": "ร้อยละการขอจริยธรรมในมนุษย์ (โครงการวิจัยทุน SF)", "unit": "ร้อยละ", "target": 100, "vals": [null, 100, 100, 100], "owner": "ด้านจริยธรรมการวิจัย", "low": false, "sec": "7.4ก(4)", "cat": false},
+  {"id": "7.4ก(5)-1.1", "name": "จำนวนโครงการวิจัย/บริการวิชาการที่เกิดการใช้ประโยชน์", "unit": "โครงการ", "target": null, "vals": [2, 12, 11, 9], "owner": "ด้านการสร้างประโยชน์ให้สังคม", "low": false, "sec": "7.4ก(5)", "cat": false},
+  {"id": "7.4ก(5)-1.2", "name": "จำนวนชุมชน/หน่วยงานที่ได้รับประโยชน์จากโครงการ", "unit": "แห่ง", "target": null, "vals": [10, 41, 24, 17], "owner": "ด้านการสร้างประโยชน์ให้สังคม", "low": false, "sec": "7.4ก(5)", "cat": false},
+  {"id": "7.4ก(5)-1.3", "name": "จำนวนผู้ได้รับประโยชน์จากโครงการบริการวิชาการ/วิจัย", "unit": "คน", "target": null, "vals": [260, 1220, 270, 270], "owner": "ด้านการสร้างประโยชน์ให้สังคม", "low": false, "sec": "7.4ก(5)", "cat": false},
+
+  // 7.5ก(1) ด้านงบประมาณและการเงิน
+  {"id": "7.5ก(1)-1.1", "name": "งบประมาณที่ได้รับจัดสรรทั้งหมดของคณะ", "unit": "บาท", "target": null, "vals": [6883630, 14017220, 8394295, 5764965], "owner": "ด้านงบประมาณและการเงิน", "low": false, "sec": "7.5ก(1)", "cat": false},
+  {"id": "7.5ก(1)-1.2", "name": "งบประมาณที่ใช้ไปจริงรวมทั้งหมด", "unit": "บาท", "target": null, "vals": [5968236.78, 7865676.77, 6832967.00, 5164896.00], "owner": "ด้านงบประมาณและการเงิน", "low": false, "sec": "7.5ก(1)", "cat": false},
+  {"id": "7.5ก(1)-1.3", "name": "ร้อยละการเบิกจ่ายงบประมาณแผ่นดิน", "unit": "ร้อยละ", "target": 100, "vals": [94.99, 55.03, 98.92, 96.99], "owner": "ด้านงบประมาณและการเงิน", "low": false, "sec": "7.5ก(1)", "cat": false},
+  {"id": "7.5ก(1)-1.4", "name": "ร้อยละการเบิกจ่ายงบประมาณรายได้", "unit": "ร้อยละ", "target": 90, "vals": [44.40, 84.07, 16.17, 46.43], "owner": "ด้านงบประมาณและการเงิน", "low": false, "sec": "7.5ก(1)", "cat": false},
+  {"id": "7.5ก(1)-1.5", "name": "รายได้จากการบริการวิชาการเพื่อหารายได้", "unit": "บาท", "target": null, "vals": [120000, 210000, null, null], "owner": "ด้านงบประมาณและการเงิน", "low": false, "sec": "7.5ก(1)", "cat": false},
+  {"id": "7.5ก(1)-1.6", "name": "รายได้จากการให้เช่าห้องประชุม/สถานที่", "unit": "บาท", "target": null, "vals": [null, null, 69000, 162000], "owner": "ด้านงบประมาณและการเงิน", "low": false, "sec": "7.5ก(1)", "cat": false},
+  {"id": "7.5ก(1)-1.7", "name": "เงินทุนวิจัยจากแหล่งทุนภายใน", "unit": "บาท", "target": 2000000, "vals": [2967462, 2054000, 1865000, 2844500], "owner": "ด้านงบประมาณและการเงิน", "low": false, "sec": "7.5ก(1)", "cat": false},
+  {"id": "7.5ก(1)-1.8", "name": "เงินทุนวิจัยจากแหล่งทุนภายนอก", "unit": "บาท", "target": null, "vals": [5648050, 2334295.50, 3536977.50, null], "owner": "ด้านงบประมาณและการเงิน", "low": false, "sec": "7.5ก(1)", "cat": false},
+  {"id": "7.5ก(1)-1.9", "name": "เงินสนับสนุนงานวิจัย/งานสร้างสรรค์ (ภาพรวม)", "unit": "บาท", "target": null, "vals": [null, null, null, null], "owner": "ด้านงบประมาณและการเงิน", "low": false, "sec": "7.5ก(1)", "cat": false},
+
+  // 7.5ก(2) ด้านตลาด
+  {"id": "7.5ก(2)-1.1", "name": "จำนวนผู้สมัครระดับปริญญาตรีภาคปกติ", "unit": "คน", "target": null, "vals": [584, 591, 559, null], "owner": "ด้านการตลาดและการรับนักศึกษา", "low": false, "sec": "7.5ก(2)", "cat": false},
+  {"id": "7.5ก(2)-1.2", "name": "จำนวนผู้รายงานตัวเข้าศึกษา ระดับปริญญาตรีภาคปกติ", "unit": "คน", "target": null, "vals": [236, 253, 225, null], "owner": "ด้านการตลาดและการรับนักศึกษา", "low": false, "sec": "7.5ก(2)", "cat": false},
+  {"id": "7.5ก(2)-1.3", "name": "ร้อยละของผู้สมัครที่ตัดสินใจเข้าศึกษาต่อระดับปริญญาตรีภาคปกติ", "unit": "ร้อยละ", "target": 80, "vals": [40.41, 42.81, 40.25, null], "owner": "ด้านการตลาดและการรับนักศึกษา", "low": false, "sec": "7.5ก(2)", "cat": false},
+  {"id": "7.5ก(2)-1.4", "name": "ร้อยละของนักศึกษาที่เข้าศึกษาจริงเทียบกับจำนวนเป้าหมาย (ปริญญาตรีภาคปกติ)", "unit": "ร้อยละ", "target": 80, "vals": [52.44, 65.71, 51.72, null], "owner": "ด้านการตลาดและการรับนักศึกษา", "low": false, "sec": "7.5ก(2)", "cat": false},
+  {"id": "7.5ก(2)-1.5", "name": "ร้อยละนักศึกษาแรกเข้ารวมเทียบเป้าหมายระดับคณะ", "unit": "ร้อยละ", "target": 100, "vals": [95.0, 98.93, 103.21, 120.71], "owner": "ด้านการตลาดและการรับนักศึกษา", "low": false, "sec": "7.5ก(2)", "cat": false},
+  {"id": "7.5ก(2)-1.6", "name": "อัตราการเติบโตของนักศึกษาแรกเข้าจากปีก่อน", "unit": "ร้อยละ", "target": 0, "vals": [null, 4.14, 4.33, 16.96], "owner": "ด้านการตลาดและการรับนักศึกษา", "low": false, "sec": "7.5ก(2)", "cat": false}
+];
+
+const fmt = v => {
+  if (v == null) return '–';
+  if (typeof v === 'string') return v;
+  const a = Math.abs(v);
+  if (a >= 1e6) return (v / 1e6).toFixed(2).replace(/\.?0+$/, '') + ' ล้าน';
+  return v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+};
+
+const has = r => r.vals.some(v => v != null);
+
+const latest = r => {
+  for (let i = r.vals.length - 1; i >= 0; i--) {
+    if (r.vals[i] != null) return { val: r.vals[i], yr: YR[i], idx: i };
+  }
+  return { val: null, yr: '-', idx: -1 };
+};
+
+const met = r => {
+  const lat = latest(r);
+  const v = lat.val, t = r.target;
+  if (typeof v === 'number' && typeof t === 'number') {
+    return { ok: r.low ? v <= t : v >= t, yr: lat.yr };
+  }
+  if (typeof v === 'string' && typeof t === 'string') {
+    return { ok: v === t, yr: lat.yr };
+  }
+  return null;
+};
+
+function chart(r) {
+  const W = 310, H = 152, pl = 10, pr = 10, pt = 26, pb = 22, bw = 46;
+  const nums = r.vals.filter(v => typeof v === 'number');
+  if (typeof r.target === 'number') nums.push(r.target);
+  const mx = Math.max(...nums, 1e-9) * 1.14, ph = H - pt - pb;
+  const y = v => pt + ph - (v / mx) * ph;
+  const latIdx = latest(r).idx;
+
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  s += `<line x1="${pl}" x2="${W - pr}" y1="${pt + ph}" y2="${pt + ph}" stroke="var(--bd)"/>`;
+
+  r.vals.forEach((v, i) => {
+    const cx = pl + (W - pl - pr) / 8 * (2 * i + 1);
+    if (typeof v === 'number') {
+      const h = Math.max((v / mx) * ph, 1.5);
+      const isLast = (i === latIdx);
+      s += `<rect x="${cx - bw / 2}" y="${y(v)}" width="${bw}" height="${h}" rx="3" fill="${isLast ? 'var(--bar2)' : 'var(--bar)'}"/>`;
+      s += `<text x="${cx}" y="${y(v) - 4}" font-size="10" font-weight="700" text-anchor="middle">${fmt(v)}</text>`;
+    } else {
+      s += `<text x="${cx}" y="${pt + ph - 6}" font-size="9.5" text-anchor="middle" style="fill:var(--mut)">ไม่มีข้อมูล</text>`;
+    }
+    s += `<text x="${cx}" y="${H - 6}" font-size="10.5" font-weight="${i === latIdx ? '700' : '400'}" text-anchor="middle" style="fill:${i === latIdx ? 'var(--ac)' : 'var(--mut)'}">${YR[i]}</text>`;
+  });
+
+  if (typeof r.target === 'number') {
+    const ty = y(r.target);
+    s += `<line x1="${pl}" x2="${W - pr}" y1="${ty}" y2="${ty}" stroke="var(--tg)" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    s += `<text x="${W - pr}" y="${ty - 3}" font-size="10" font-weight="600" text-anchor="end" style="fill:var(--tg)">เป้าหมาย: ${fmt(r.target)}</text>`;
+  }
+  return s + '</svg>';
+}
+
+function card(r) {
+  const m = met(r);
+  const st = m === null ? '' : `<span class="st ${m.ok ? 'ok' : 'no'}">${m.ok ? '✔ ถึงเป้า' : '✘ ไม่ถึงเป้า'} (${m.yr})</span>`;
+  let body;
+  if (r.cat) {
+    body = `<div class="cat">${r.vals.map((v, i) => `<div><span style="color:var(--mut)">${YR[i]}</span><b style="color:${v === 'ดำเนินการ' || v === 'ผ่าน' ? 'var(--ok)' : v ? 'var(--bad)' : 'var(--mut)'}">${v ?? '–'}</b></div>`).join('')}</div>`;
+  } else {
+    body = chart(r);
+  }
+  return `<div class="card">
+    <div class="badge">ดี<i>${r.low ? '↓' : '↑'}</i></div>
+    <h3><em>${r.id}</em> ${r.name}</h3>
+    <div class="meta"><span>หน่วย: ${r.unit || '–'}</span>${st}</div>
+    ${body}
+    <div class="meta"><span>${r.owner}</span></div>
+  </div>`;
+}
+
+let sel = 'ทั้งหมด';
+
+function render() {
+  const data = D.filter(has), all = D.length;
+  const ok = data.filter(r => { const m = met(r); return m && m.ok === true; }).length;
+  const no = data.filter(r => { const m = met(r); return m && m.ok === false; }).length;
+
+  const kpiItems = [
+    { val: all, label: 'ตัวชี้วัดทั้งหมด', cls: 'k-all' },
+    { val: data.length, label: 'มีข้อมูลผลดำเนินงาน', cls: 'k-has' },
+    { val: ok, label: 'ถึงเป้า (ปีล่าสุด)', cls: 'k-ok' },
+    { val: no, label: 'ไม่ถึงเป้า (ปีล่าสุด)', cls: 'k-no' },
+    { val: all - data.length, label: 'รอรายงานผลปี 2569', cls: 'k-nd' }
+  ];
+
+  document.getElementById('kpis').innerHTML = kpiItems
+    .map(k => `<div class="kpi ${k.cls}"><b>${k.val}</b><span>${k.label}</span></div>`).join('');
+
+  const secs = [...new Set(D.map(r => r.sec))];
+  document.getElementById('filters').innerHTML = ['ทั้งหมด', ...secs.filter(s => data.some(r => r.sec === s))]
+    .map(s => `<button class="chip ${s === sel ? 'on' : ''}" data-s="${s}">${s}</button>`).join('');
+
+  document.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    sel = b.dataset.s;
+    render();
+  });
+
+  let h = '';
+  secs.forEach(s => {
+    if (sel !== 'ทั้งหมด' && sel !== s) return;
+    const g = data.filter(r => r.sec === s);
+    if (!g.length) return;
+    h += `<h2>หมวด ${s} <small style="color:var(--mut);font-weight:400;font-size:14px">(${g.length} ตัวชี้วัด)</small></h2><div class="grid">${g.map(card).join('')}</div>`;
+  });
+
+  const nd = D.filter(r => !has(r));
+  if (nd.length) {
+    h += `<details><summary>ตัวชี้วัดที่รอรายงานผลในรอบถัดไป (${nd.length} รายการ)</summary><p style="line-height:1.6;margin-top:8px;">${nd.map(r => `<strong>${r.id}</strong> ${r.name}`).join('<br>')}</p></details>`;
+  }
+  document.getElementById('main').innerHTML = h;
+}
+
+render();
+</script>
+</body>
+</html>

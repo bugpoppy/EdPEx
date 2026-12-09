@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EdPEx Analytics Dashboard — คณะวิทยาการจัดการ มหาวิทยาลัยราชภัฏสุรินทร์</title>
+<script type="text/javascript" nonce="a27482fc09ae48eebe4e8a80131" src="//local.adguard.org?ts=1796780788313&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;css=1&amp;js=1&amp;gcss=1&amp;rel=1&amp;rji=1"></script>
+<script type="text/javascript" nonce="a27482fc09ae48eebe4e8a80131" src="//local.adguard.org?ts=1796780788313&amp;name=AdGuard%20Assistant%20%28Beta%29&amp;name=Web%20of%20Trust%20%28Beta%29&amp;name=AdGuard%20Extra%20%28Beta%29&amp;type=user-script"></script><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  box-sizing: border-box;
+  /* ชุดสีตามภาพตัวอย่าง (ตัวอย่างสีสัน.jpg) */
+  --bg: #f1f4f9;
+  --surf: #ffffff;
+  --ink: #1e293b;
+  --mute: #64748b;
+  --line: #e2e8f0;
+  
+  /* โทนสีหลัก ม่วง-น้ำเงินคราม (Sidebar & Header Banner) */
+  --sidebar-bg: #5850b8;
+  --sidebar-dark: #433ca0;
+  --sidebar-hover: rgba(255, 255, 255, 0.14);
+  --banner-grad: linear-gradient(135deg, #5e54c7 0%, #637ce8 55%, #5b9ef5 100%);
+  
+  /* ชุดสี Multi-color จากกราฟและ KPI Cards ในตัวอย่างสีสัน.jpg */
+  --c-blue: #3b82f6;
+  --c-blue-light: #93c5fd;
+  --c-blue-bg: #eff6ff;
+  
+  --c-teal: #10b981;
+  --c-teal-light: #6ee7b7;
+  --c-teal-bg: #ecfdf5;
+  
+  --c-amber: #f59e0b;
+  --c-amber-light: #fcd34d;
+  --c-amber-bg: #fffbeb;
+  
+  --c-coral: #f43f5e;
+  --c-coral-light: #fda4af;
+  --c-coral-bg: #fff1f2;
+  
+  --c-purple: #8b5cf6;
+  --c-purple-light: #c4b5fd;
+  --c-purple-bg: #f5f3ff;
+
+  --c-pink: #ec4899;
+  --c-na: #94a3b8;
+  --c-na-bg: #f8fafc;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Sarabun', sans-serif;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar สไตล์เดียวกับภาพตัวอย่าง */
+.sidebar {
+  width: 265px;
+  background: linear-gradient(180deg, #5b52bd 0%, #5249b0 100%);
+  color: #fff;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: 4px 0 18px rgba(45, 38, 120, 0.12);
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+  flex-shrink: 0;
+}
+.brand-text h2 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.brand-text span {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.8);
+  display: block;
+}
+
+.side-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.68);
+  margin: 4px 0 6px 6px;
+  font-weight: 600;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.9);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s ease;
+}
+.nav-btn:hover {
+  background: var(--sidebar-hover);
+  color: #fff;
+}
+.nav-btn.active {
+  background: #ffffff;
+  color: var(--sidebar-bg);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+.nav-btn .badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+.nav-btn.active .badge {
+  background: #ede9fe;
+  color: var(--sidebar-bg);
+}
+
+.filter-box {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.filter-box label {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.9);
+  font-weight: 600;
+}
+.filter-box select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: none;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.side-footer {
+  margin-top: auto;
+  font-size: 0.76rem;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.45;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Main Content Area */
+.main-wrap {
+  flex: 1;
+  padding: 20px 24px 36px;
+  max-width: 1560px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Top Gradient Banner ตามภาพตัวอย่าง */
+.top-banner {
+  background: var(--banner-grad);
+  border-radius: 18px;
+  padding: 22px 26px;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  box-shadow: 0 8px 24px rgba(94, 84, 199, 0.22);
+  margin-bottom: 20px;
+}
+.top-banner h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+.top-banner p {
+  margin: 5px 0 0;
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.9);
+}
+.banner-pill {
+  background: rgba(255,255,255,0.95);
+  color: var(--sidebar-bg);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* KPI Cards สไตล์ขอบซ้ายสีสันสดใสตามภาพตัวอย่าง */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.k {
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--c-blue);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.k .k-title {
+  font-size: 0.84rem;
+  color: var(--mute);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.k b {
+  display: block;
+  font-size: 1.95rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--c-blue);
+}
+.k .k-sub {
+  font-size: 0.78rem;
+  color: var(--mute);
+  margin-top: 5px;
+}
+.k.teal { border-left-color: var(--c-teal); }
+.k.teal b { color: var(--c-teal); }
+
+.k.amber { border-left-color: var(--c-amber); }
+.k.amber b { color: var(--c-amber); }
+
+.k.coral { border-left-color: var(--c-coral); }
+.k.coral b { color: var(--c-coral); }
+
+.k.purple { border-left-color: var(--c-purple); }
+.k.purple b { color: var(--c-purple); }
+
+/* Controls & Tabs Bar */
+.controls-panel {
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tab {
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 15px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab:hover {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+.tab.on {
+  background: var(--sidebar-bg);
+  color: #fff;
+  border-color: var(--sidebar-bg);
+  box-shadow: 0 3px 8px rgba(88, 80, 184, 0.25);
+}
+.tab small {
+  opacity: 0.85;
+  margin-left: 5px;
+  font-weight: 500;
+}
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.search-input {
+  font-family: inherit;
+  font-size: 0.9rem;
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 8px 14px;
+  min-width: 240px;
+  flex: 1;
+  max-width: 420px;
+  outline: none;
+}
+.search-input:focus {
+  border-color: var(--sidebar-bg);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(88, 80, 184, 0.12);
+}
+.filter-select {
+  font-family: inherit;
+  font-size: 0.88rem;
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.view-toggle {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+.v-btn {
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--mute);
+  padding: 7px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.v-btn.on {
+  background: #eef2ff;
+  color: var(--sidebar-bg);
+  border-color: #c7d2fe;
+}
+
+/* Cards Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(355px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+.ch {
+  background: linear-gradient(90deg, #f5f3ff 0%, #eff6ff 100%);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  padding: 11px 14px;
+  min-height: 68px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.38;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.ch-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3px;
+}
+.ch em {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--sidebar-bg);
+  background: #fff;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid #ddd6fe;
+}
+.ch-sub {
+  font-size: 0.74rem;
+  color: var(--mute);
+  font-weight: 500;
+}
+
+.cb {
+  padding: 8px 10px 8px;
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.good {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--c-teal);
+  background: var(--c-teal-bg);
+  border: 1px solid #a7f3d0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  text-align: center;
+  line-height: 1.1;
+}
+.good.dn {
+  color: var(--c-coral);
+  background: var(--c-coral-bg);
+  border-color: #fecdd3;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 11px;
+  font-size: 0.8rem;
+  color: var(--mute);
+  background: #fafbfe;
+  border-top: 1px dashed var(--line);
+}
+.pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: #fff;
+  white-space: nowrap;
+}
+.p-ok { background: var(--c-teal); }
+.p-no { background: var(--c-coral); }
+.p-na { background: var(--c-na); }
+
+.chips {
+  display: flex;
+  gap: 8px;
+  padding: 24px 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.chip {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--c-teal-bg);
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.86rem;
+  min-width: 72px;
+}
+.chip.bad {
+  background: var(--c-coral-bg);
+  border-color: #fecdd3;
+  color: #9f1239;
+}
+.chip.neu {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+.chip small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.74rem;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+/* Table View สไตล์ตารางสีม่วงหัวตารางตามภาพตัวอย่าง */
+.table-wrap {
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow-x: auto;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+thead th {
+  background: var(--sidebar-bg);
+  color: #fff;
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+tbody tr:hover {
+  background: #eef2ff;
+}
+.num-col {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.foot {
+  color: var(--mute);
+  font-size: 0.82rem;
+  margin: 22px 0 6px;
+  background: #fff;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 960px) {
+  body { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    border-radius: 0 0 18px 18px;
+  }
+  .nav-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .nav-btn { width: auto; }
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">Ed</div>
+    <div class="brand-text">
+      <h2>คณะวิทยาการจัดการ</h2>
+      <span>มหาวิทยาลัยราชภัฏสุรินทร์</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="side-label">หมวดย่อย EdPEx หมวด 7</div>
+    <div class="nav-list" id="sideNav"></div>
+  </div>
+
+  <div class="filter-box">
+    <label for="sideStatus">🎯 กรองสถานะผลลัพธ์ล่าสุด</label>
+    <select id="sideStatus">
+      <option value="">แสดงทุกสถานะ</option>
+      <option value="ok">✅ บรรลุเป้าหมาย</option>
+      <option value="no">⚠️ ไม่บรรลุเป้าหมาย</option>
+      <option value="na">➖ ไม่มีค่าเป้าหมายตัวเลข</option>
+    </select>
+  </div>
+
+  <div class="side-footer">
+    <strong>แหล่งข้อมูล:</strong> รายงานการพัฒนาองค์กรตามเกณฑ์ EdPEx หมวด 7 ผลลัพธ์ (Results)<br>
+    <strong>ช่วงปีข้อมูล:</strong> พ.ศ. 2566 – 2569<br>
+    ประเมินสถานะจากผลปีล่าสุดที่มีข้อมูลเทียบกับค่าเป้าหมาย
+  </div>
+</aside>
+
+<div class="main-wrap">
+  <div class="top-banner">
+    <div>
+      <h1>Analytics Dashboard — รายงานผลลัพธ์ตามเกณฑ์ EdPEx หมวด 7</h1>
+      <p>คณะวิทยาการจัดการ มหาวิทยาลัยราชภัฏสุรินทร์ · ติดตามผลลัพธ์ตัวชี้วัดปี พ.ศ. 2566 – 2569 เทียบค่าเป้าหมาย</p>
+    </div>
+    <div class="banner-pill">📊 หมวด 7 ผลลัพธ์ (Results)</div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="controls-panel">
+    <div class="tabs-row" id="tabs"></div>
+    <div class="search-row">
+      <input class="search-input" id="q" placeholder="🔍 ค้นหารหัสตาราง เช่น 7.1ก(1) หรือชื่อตัวชี้วัด...">
+      <select class="filter-select" id="st">
+        <option value="">ทุกสถานะ</option>
+        <option value="ok">บรรลุเป้าหมาย</option>
+        <option value="no">ไม่บรรลุเป้าหมาย</option>
+        <option value="na">ไม่มีข้อมูล/เป้าตัวเลข</option>
+      </select>
+      <select class="filter-select" id="subGroup">
+        <option value="">ทุกหัวข้อย่อย (7.1ก – 7.5ข)</option>
+      </select>
+      <div class="view-toggle">
+        <button class="v-btn on" id="btnCard" onclick="setView('card')">🗂️ มุมมองการ์ดกราฟ</button>
+        <button class="v-btn" id="btnTable" onclick="setView('table')">📋 มุมมองตารางสรุป</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="table-wrap" id="tableWrap" style="display:none"></div>
+
+  <p class="foot">
+    <strong>หมายเหตุการประมวลผล:</strong> ข้อมูลสกัดจากรายงาน EdPEx หมวด 7 (ผลลัพธ์) คณะวิทยาการจัดการ มหาวิทยาลัยราชภัฏสุรินทร์ ครอบคลุมปี พ.ศ. 2566 – 2569 · 
+    เส้นประสีส้มแสดงระดับค่าเป้าหมาย (Target) · การประเมินสถานะ (บรรลุเป้า / ไม่บรรลุเป้า) พิจารณาจาก <strong>ปีล่าสุดที่มีผลการดำเนินงาน</strong> เทียบกับค่าเป้าหมาย · 
+    ตัวชี้วัดที่ “ยิ่งต่ำยิ่งดี” (เช่น อัตราการลาออก เหตุการณ์ความปลอดภัย ประเด็น AFI) แสดงป้าย ▼ Good
+  </p>
+</div>
+
+<script>
+// ชุดข้อมูลทั้งหมดจากไฟล์ รายงาน EdPEX หมวด 7 ผลลัพธ์ (Results).docx (ปี 2566, 2567, 2568, 2569)
+const YR = ['2566', '2567', '2568', '2569'];
+
+const D = [
+  // 7.1ก(1)-1 จำนวนผู้เรียนเข้าใหม่ระดับปริญญาตรีและบัณฑิตศึกษา
+  {c:"7.1ก(1)-1.1", g:"7.1ก(1)", s:"7.1", t:"จำนวนผู้เรียนเข้าใหม่ ระดับปริญญาตรี ภาคปกติ ชั้นปีที่ 1", u:"คน", tg:250, v:[241, 253, 251, 322], dn:false},
+  {c:"7.1ก(1)-1.2", g:"7.1ก(1)", s:"7.1", t:"จำนวนผู้เรียนเข้าใหม่ ระดับปริญญาตรี ภาคพิเศษ ชั้นปีที่ 1", u:"คน", tg:30, v:[25, 24, 38, 16], dn:false},
+  {c:"7.1ก(1)-1.3", g:"7.1ก(1)", s:"7.1", t:"จำนวนผู้เรียนเข้าใหม่ ระดับปริญญาตรี รวมชั้นปีที่ 1", u:"คน", tg:280, v:[266, 277, 289, 338], dn:false},
+  {c:"7.1ก(1)-1.4", g:"7.1ก(1)", s:"7.1", t:"จำนวนผู้เรียนเข้าใหม่ ระดับบัณฑิตศึกษา ปริญญาโท", u:"คน", tg:10, v:[13, 7, 12, 7], dn:false},
+  {c:"7.1ก(1)-1.5", g:"7.1ก(1)", s:"7.1", t:"จำนวนผู้เรียนเข้าใหม่ ระดับบัณฑิตศึกษา ปริญญาเอก", u:"คน", tg:2, v:[0, 0, 0, 0], dn:false},
+  {c:"7.1ก(1)-1.6", g:"7.1ก(1)", s:"7.1", t:"จำนวนผู้เรียนเข้าใหม่ ระดับบัณฑิตศึกษา รวมทั้งหมด", u:"คน", tg:12, v:[13, 7, 12, 7], dn:false},
+
+  // 7.1ก(1)-2 ผลลัพธ์ด้านคุณภาพการจัดการเรียนรู้และสมรรถนะของผู้เรียน
+  {c:"7.1ก(1)-2.1", g:"7.1ก(1)", s:"7.1", t:"ร้อยละของหลักสูตรที่มีการปรับปรุง", u:"ร้อยละ", tg:100, v:[null, 100, 100, null], dn:false},
+  {c:"7.1ก(1)-2.2", g:"7.1ก(1)", s:"7.1", t:"ร้อยละของนักศึกษาที่ผ่านการทดสอบภาษาอังกฤษ Exit Exam", u:"ร้อยละ", tg:80, v:[98.3, 99.5, 99.5, null], dn:false},
+  {c:"7.1ก(1)-2.3", g:"7.1ก(1)", s:"7.1", t:"ร้อยละของนักศึกษาที่ผ่านการทดสอบสมรรถนะดิจิทัล", u:"ร้อยละ", tg:80, v:[100, 100, 100, null], dn:false},
+  {c:"7.1ก(1)-2.4", g:"7.1ก(1)", s:"7.1", t:"ผลประเมินการฝึกประสบการณ์วิชาชีพ / สหกิจศึกษา", u:"ร้อยละ", tg:80, v:[100, 100, 98.06, null], dn:false},
+
+  // 7.1ก(2)-1 ผลลัพธ์ด้านการคงอยู่ของผู้เรียน
+  {c:"7.1ก(2)-1.1", g:"7.1ก(2)", s:"7.1", t:"อัตราการคงอยู่ของนักศึกษา (ชั้นปีที่ 1 → ชั้นปีที่ 2)", u:"ร้อยละ", tg:80, v:[80.45, 82.31, 86.85, null], dn:false},
+  {c:"7.1ก(2)-1.2", g:"7.1ก(2)", s:"7.1", t:"อัตราการไม่คงอยู่ของนักศึกษา (ชั้นปีที่ 1 → ชั้นปีที่ 2)", u:"ร้อยละ", tg:20, v:[19.55, 17.69, 13.15, null], dn:true},
+
+  // 7.1ก(2)-5 ผลลัพธ์ด้านคุณภาพบัณฑิตและความสำเร็จของผู้เรียน
+  {c:"7.1ก(2)-5.1", g:"7.1ก(2)", s:"7.1", t:"ร้อยละบัณฑิตที่มีงานทำหลังจบการศึกษา", u:"ร้อยละ", tg:75, v:[100, 100, 100, null], dn:false},
+  {c:"7.1ก(2)-5.2", g:"7.1ก(2)", s:"7.1", t:"จำนวนผู้ที่สำเร็จการศึกษาตามระยะเวลาที่กำหนด", u:"คน", tg:80, v:[126, 127, 108, null], dn:false},
+  {c:"7.1ก(2)-5.3", g:"7.1ก(2)", s:"7.1", t:"จำนวนผลงานเชิงประจักษ์ของนักศึกษาที่ได้รับรางวัล/เผยแพร่ระดับชาติหรือนานาชาติ", u:"ชิ้น", tg:20, v:[38, 41, 79, null], dn:false},
+  {c:"7.1ก(2)-5.4", g:"7.1ก(2)", s:"7.1", t:"ความพึงพอใจของผู้ใช้บัณฑิตที่มีต่อบัณฑิตตามกรอบคุณวุฒิ (TQF)", u:"ค่าเฉลี่ย", tg:4.51, v:[4.76, 4.70, 4.65, null], dn:false},
+
+  // 7.1ก(3)-1 ผลลัพธ์ด้านการมีส่วนร่วมของภาคีเครือข่ายและการใช้ประโยชน์จากผลงานผู้เรียน
+  {c:"7.1ก(3)-1.1", g:"7.1ก(3)", s:"7.1", t:"ร้อยละของหลักสูตรที่เปิดโอกาสให้ชุมชน/ผู้ใช้บัณฑิต/องค์กรในพื้นที่ร่วมกำหนดทิศทาง", u:"ร้อยละ", tg:80, v:[100, 100, 100, null], dn:false},
+  {c:"7.1ก(3)-1.2", g:"7.1ก(3)", s:"7.1", t:"จำนวนหลักสูตรที่มีการตกลงร่วมผลิตกับองค์กรภายนอก (Co-creation Learning)", u:"หลักสูตร", tg:1, v:[1, 1, 1, null], dn:false},
+
+  // 7.1ก(3)-2 ผลลัพธ์ด้านการพัฒนาชุมชนเชิงพื้นที่และการยกระดับคุณภาพชีวิต
+  {c:"7.1ก(3)-2.1", g:"7.1ก(3)", s:"7.1", t:"จำนวนความร่วมมือของภาคีเครือข่ายที่มีส่วนร่วมพัฒนาชุมชนและสังคมเชิงพื้นที่", u:"เครือข่าย", tg:10, v:[null, null, 66, 26], dn:false},
+  {c:"7.1ก(3)-2.2", g:"7.1ก(3)", s:"7.1", t:"จำนวนนวัตกรรมเพื่อการพัฒนาเชิงพื้นที่", u:"นวัตกรรม", tg:10, v:[null, 8, 22, 9], dn:false},
+  {c:"7.1ก(3)-2.3", g:"7.1ก(3)", s:"7.1", t:"ร้อยละของรายได้ที่เพิ่มขึ้นของครัวเรือนกลุ่มเป้าหมายโครงการยกระดับเศรษฐกิจฐานราก", u:"ร้อยละ", tg:10, v:[null, 20, 25.38, null], dn:false},
+  {c:"7.1ก(3)-2.4", g:"7.1ก(3)", s:"7.1", t:"จำนวนนวัตกรรมทางสังคม (Paradigm shift) ที่สามารถยกระดับคุณภาพชีวิตครัวเรือน", u:"นวัตกรรม", tg:1, v:[null, 1, 1, 1], dn:false},
+
+  // 7.1ข(1)-1 ผลลัพธ์ด้านระบบสารสนเทศ การจัดการความรู้ และการพัฒนานวัตกรรมองค์กร
+  {c:"7.1ข(1)-1.1", g:"7.1ข(1)", s:"7.1", t:"จำนวนระบบการบริหารจัดการด้านสารสนเทศที่พัฒนาและนำมาใช้ในการปฏิบัติงาน", u:"ระบบ", tg:1, v:[null, 3, 3, 3], dn:false},
+  {c:"7.1ข(1)-1.2", g:"7.1ข(1)", s:"7.1", t:"จำนวนโครงการ/กิจกรรมการจัดการความรู้ (KM) ที่ดำเนินการ", u:"โครงการ", tg:1, v:[null, 1, 1, 1], dn:false},
+  {c:"7.1ข(1)-1.3", g:"7.1ข(1)", s:"7.1", t:"จำนวนนวัตกรรม/แนวปฏิบัติที่ดี/คู่มือ ที่ได้จากการปฏิบัติงานประจำปี", u:"เรื่อง", tg:1, v:[null, 1, 4, null], dn:false},
+  {c:"7.1ข(1)-1.4", g:"7.1ข(1)", s:"7.1", t:"ระดับความสำเร็จของการจัดการความรู้ (KM)", u:"ระดับ", tg:5, v:[null, 5, 5, null], dn:false},
+  {c:"7.1ข(1)-1.5", g:"7.1ข(1)", s:"7.1", t:"จำนวนโครงการบริการวิชาการที่นำองค์ความรู้ไปใช้และเกิดผลลัพธ์ตามเป้าหมาย", u:"โครงการ", tg:1, v:[null, 12, 11, 9], dn:false},
+  {c:"7.1ข(1)-1.6", g:"7.1ข(1)", s:"7.1", t:"ร้อยละโครงการบริการวิชาการที่เกิดผลลัพธ์ (Outcome) ตามเป้าหมาย", u:"ร้อยละ", tg:80, v:[null, 100, 100, 100], dn:false},
+
+  // 7.1ข(1)-2 ผลลัพธ์ประสิทธิภาพและประสิทธิผลของกระบวนการ
+  {c:"7.1ข(1)-2.1", g:"7.1ข(1)", s:"7.1", t:"อัตราการสำเร็จการศึกษาตามระยะเวลาที่กำหนด (กระบวนการจัดการศึกษา)", u:"ร้อยละ", tg:70, v:[72.41, 67.91, 65.06, null], dn:false},
+  {c:"7.1ข(1)-2.2", g:"7.1ข(1)", s:"7.1", t:"จำนวนครั้งที่บทความหรือผลงานวิจัยของนักศึกษาถูกนำไปอ้างอิง (Citations)", u:"ครั้ง", tg:1, v:[2, 3, 0, null], dn:false},
+  {c:"7.1ข(1)-2.3", g:"7.1ข(1)", s:"7.1", t:"ผลงานวิจัยของนักศึกษาได้รับการเผยแพร่ (Publication)", u:"ชิ้น", tg:10, v:[8, 13, 13, null], dn:false},
+  {c:"7.1ข(1)-2.4", g:"7.1ข(1)", s:"7.1", t:"ร้อยละผลงานวิจัยที่นำไปใช้ประโยชน์", u:"ร้อยละ", tg:50, v:[50, 50, 50, null], dn:false},
+  {c:"7.1ข(1)-2.5", g:"7.1ข(1)", s:"7.1", t:"จำนวนครั้งที่บทความหรือผลงานวิจัยของบุคลากรถูกนำไปอ้างอิง (Citations)", u:"ครั้ง", tg:20, v:[45, 62, 55, null], dn:false},
+  {c:"7.1ข(1)-2.6", g:"7.1ข(1)", s:"7.1", t:"งบประมาณสนับสนุนการวิจัย (ทุน FF)", u:"บาท", tg:2000000, v:[2054000, 1865000, 2844500, null], dn:false},
+  {c:"7.1ข(1)-2.7", g:"7.1ข(1)", s:"7.1", t:"ร้อยละรายการจัดซื้อจัดจ้างที่ดำเนินการแล้วเสร็จตามแผน/ระยะเวลาที่กำหนด", u:"ร้อยละ", tg:90, v:[100, 100, 100, null], dn:false},
+
+  // 7.1ข(2)-1 ผลลัพธ์ด้านความปลอดภัยและการเตรียมพร้อมต่อภาวะฉุกเฉิน
+  {c:"7.1ข(2)-1.1", g:"7.1ข(2)", s:"7.1", t:"จำนวนกล้องวงจรปิด (CCTV) ที่ติดตั้งเพื่อเฝ้าระวังความปลอดภัย", u:"ตัว", tg:50, v:[null, 52, 52, 52], dn:false},
+  {c:"7.1ข(2)-1.2", g:"7.1ข(2)", s:"7.1", t:"ร้อยละของชั้นอาคารที่มีระบบ CCTV ครอบคลุมพื้นที่เสี่ยง", u:"ร้อยละ", tg:100, v:[null, 100, 100, 100], dn:false},
+  {c:"7.1ข(2)-1.3", g:"7.1ข(2)", s:"7.1", t:"การตรวจสอบความพร้อมของถังดับเพลิงและอุปกรณ์ป้องกันอัคคีภัย", u:"สถานะ", tg:"ดำเนินการ", v:[null, "ดำเนินการ", "ดำเนินการ", "ดำเนินการ"], dn:false},
+  {c:"7.1ข(2)-1.4", g:"7.1ข(2)", s:"7.1", t:"การตรวจสอบความปลอดภัยของอาคาร สถานที่ และลิฟต์", u:"สถานะ", tg:"ดำเนินการ", v:[null, "ดำเนินการ", "ดำเนินการ", "ดำเนินการ"], dn:false},
+  {c:"7.1ข(2)-1.5", g:"7.1ข(2)", s:"7.1", t:"จำนวนเหตุการณ์ด้านความปลอดภัยที่กระทบต่อการใช้อาคาร/บริการ", u:"ครั้ง", tg:0, v:[null, null, null, 2], dn:true},
+  {c:"7.1ข(2)-1.6", g:"7.1ข(2)", s:"7.1", t:"ร้อยละของเหตุการณ์ด้านความปลอดภัยที่ได้รับการแก้ไขและกำหนดมาตรการป้องกัน", u:"ร้อยละ", tg:100, v:[null, null, null, 100], dn:false},
+  {c:"7.1ข(2)-1.7", g:"7.1ข(2)", s:"7.1", t:"จำนวนแผน/แนวทาง/SOP สำหรับรองรับสถานการณ์ฉุกเฉินและศูนย์พักพิง", u:"ระบบ/ฉบับ", tg:1, v:[null, null, null, 1], dn:false},
+
+  // 7.1ค-1 & 7.1ค-2 ผลลัพธ์ด้านการจัดการเครือข่ายอุปทานและทุนการศึกษา
+  {c:"7.1ค-1.1", g:"7.1ค", s:"7.1", t:"จำนวนภาคีเครือข่าย/คู่ความร่วมมือด้านการพัฒนาผู้เรียนและการฝึกประสบการณ์ทั้งหมด", u:"แห่ง", tg:30, v:[null, null, 130, null], dn:false},
+  {c:"7.1ค-1.2", g:"7.1ค", s:"7.1", t:"จำนวนแหล่งฝึกประสบการณ์วิชาชีพ", u:"แห่ง", tg:30, v:[53, 37, 102, null], dn:false},
+  {c:"7.1ค-1.3", g:"7.1ค", s:"7.1", t:"จำนวนแหล่งฝึกสหกิจศึกษา", u:"แห่ง", tg:30, v:[null, null, 28, null], dn:false},
+  {c:"7.1ค-1.4", g:"7.1ค", s:"7.1", t:"ร้อยละคู่ความร่วมมือที่ดำเนินงานบรรลุเป้าหมาย", u:"ร้อยละ", tg:80, v:[100, 100, 98.06, null], dn:false},
+  {c:"7.1ค-2.1", g:"7.1ค", s:"7.1", t:"จำนวนทุนการศึกษาที่นักศึกษาได้รับจากแหล่งทุนภายใน", u:"ทุน", tg:null, v:[29, 27, 37, 100], dn:false},
+  {c:"7.1ค-2.2", g:"7.1ค", s:"7.1", t:"มูลค่าทุนการศึกษาจากแหล่งทุนภายใน", u:"บาท", tg:null, v:[112000, 526000, 54000, 936000], dn:false},
+  {c:"7.1ค-2.3", g:"7.1ค", s:"7.1", t:"จำนวนทุนการศึกษาที่ได้รับจากภาคีเครือข่าย/หน่วยงานภายนอก", u:"ทุน", tg:null, v:[1, 2, 2, 8], dn:false},
+  {c:"7.1ค-2.4", g:"7.1ค", s:"7.1", t:"มูลค่าทุนการศึกษาจากภาคีเครือข่าย/หน่วยงานภายนอก", u:"บาท", tg:null, v:[40000, 80000, 70000, 100500], dn:false},
+  {c:"7.1ค-2.5", g:"7.1ค", s:"7.1", t:"จำนวนนักศึกษาที่ได้รับทุนการศึกษาทั้งหมด", u:"คน", tg:null, v:[30, 29, 39, 108], dn:false},
+  {c:"7.1ค-2.6", g:"7.1ค", s:"7.1", t:"มูลค่าทุนการศึกษารวมที่นักศึกษาได้รับ", u:"บาท", tg:null, v:[152000, 606000, 124000, 1036500], dn:false},
+
+  // 7.2ก(1) ผลลัพธ์ความพึงพอใจของผู้เรียนและลูกค้า
+  {c:"7.2ก(1)-4.1", g:"7.2ก(1)", s:"7.2", t:"ความพึงพอใจของนักศึกษาระดับปริญญาตรี ต่อการจัดการเรียนการสอน", u:"ร้อยละ", tg:80, v:[93.4, 94.4, 92.37, null], dn:false},
+  {c:"7.2ก(1)-4.2", g:"7.2ก(1)", s:"7.2", t:"ความพึงพอใจของนักศึกษาระดับบัณฑิตศึกษา ต่อการจัดการเรียนการสอน", u:"ค่าเฉลี่ย", tg:4.51, v:[5.00, 5.00, 5.00, null], dn:false},
+  {c:"7.2ก(1)-4.3", g:"7.2ก(1)", s:"7.2", t:"ความพึงพอใจของนักศึกษาระดับปริญญาตรี ต่ออาจารย์ที่ปรึกษา", u:"ร้อยละ", tg:80, v:[93.0, 93.33, 93.91, null], dn:false},
+  {c:"7.2ก(1)-4.4", g:"7.2ก(1)", s:"7.2", t:"ความพึงพอใจของนักศึกษาระดับบัณฑิตศึกษา ต่ออาจารย์ที่ปรึกษา", u:"ค่าเฉลี่ย", tg:4.51, v:[5.00, 5.00, 4.95, null], dn:false},
+  {c:"7.2ก(1)-4.5", g:"7.2ก(1)", s:"7.2", t:"ความพึงพอใจของนักศึกษาระดับปริญญาตรี ต่อสิ่งสนับสนุนการเรียนรู้/การให้บริการ", u:"ร้อยละ", tg:80, v:[90.73, 92.1, 92.98, null], dn:false},
+  {c:"7.2ก(1)-4.6", g:"7.2ก(1)", s:"7.2", t:"ความพึงพอใจของนักศึกษาระดับบัณฑิตศึกษา ต่อสิ่งสนับสนุนการเรียนรู้/การให้บริการ", u:"ค่าเฉลี่ย", tg:4.51, v:[4.45, 5.00, 5.00, null], dn:false},
+  {c:"7.2ก(1)-4.7", g:"7.2ก(1)", s:"7.2", t:"ความพึงพอใจของผู้ใช้บัณฑิต ต่อคุณภาพบัณฑิต (ระดับคณะ)", u:"ค่าเฉลี่ย", tg:4.51, v:[4.76, 4.70, 4.82, null], dn:false},
+  // ความพึงพอใจแยกสาขาวิชา (7.2ก(1)-1)
+  {c:"7.2ก(1)-1.1", g:"7.2ก(1)", s:"7.2", t:"ความพึงพอใจต่อการจัดการเรียนการสอน : สาขาบริหารธุรกิจ", u:"ค่าเฉลี่ย", tg:4.51, v:[null, 4.30, 4.78, null], dn:false},
+  {c:"7.2ก(1)-1.2", g:"7.2ก(1)", s:"7.2", t:"ความพึงพอใจต่อการจัดการเรียนการสอน : สาขาการตลาด/การตลาดสมัยใหม่", u:"ค่าเฉลี่ย", tg:4.51, v:[null, null, 4.21, null], dn:false},
+  {c:"7.2ก(1)-1.3", g:"7.2ก(1)", s:"7.2", t:"ความพึงพอใจต่อการจัดการเรียนการสอน : สาขาเทคโนโลยีดิจิทัลธุรกิจ", u:"ค่าเฉลี่ย", tg:4.51, v:[null, 4.72, 4.52, null], dn:false},
+  {c:"7.2ก(1)-1.4", g:"7.2ก(1)", s:"7.2", t:"ความพึงพอใจต่อการจัดการเรียนการสอน : สาขาการจัดการโลจิสติกส์", u:"ค่าเฉลี่ย", tg:4.51, v:[4.60, 4.65, 4.67, null], dn:false},
+  {c:"7.2ก(1)-1.5", g:"7.2ก(1)", s:"7.2", t:"ความพึงพอใจต่อการจัดการเรียนการสอน : สาขาการจัดการท่องเที่ยวและโรงแรม", u:"ค่าเฉลี่ย", tg:4.51, v:[null, null, 4.55, null], dn:false},
+  {c:"7.2ก(1)-1.6", g:"7.2ก(1)", s:"7.2", t:"ความพึงพอใจต่อการจัดการเรียนการสอน : สาขาบัญชีบัณฑิต 4 ปี", u:"ค่าเฉลี่ย", tg:4.51, v:[4.49, 4.75, 4.85, null], dn:false},
+  {c:"7.2ก(1)-1.7", g:"7.2ก(1)", s:"7.2", t:"ความพึงพอใจต่อการจัดการเรียนการสอน : สาขานิเทศศาสตร์", u:"ค่าเฉลี่ย", tg:4.51, v:[null, null, 4.82, null], dn:false},
+
+  // 7.2ก(2)-1 ผลลัพธ์ด้านความผูกพันของผู้เรียนและลูกค้ากลุ่มอื่น
+  {c:"7.2ก(2)-1.1", g:"7.2ก(2)", s:"7.2", t:"ร้อยละการเข้าร่วมกิจกรรมพัฒนานักศึกษา", u:"ร้อยละ", tg:100, v:[100, 100, 100, null], dn:false},
+  {c:"7.2ก(2)-1.2", g:"7.2ก(2)", s:"7.2", t:"จำนวนคู่ความร่วมมือ (สถานประกอบการ/ผู้ใช้บัณฑิต) ที่ร่วมดำเนินงานต่อเนื่อง", u:"แห่ง", tg:30, v:[53, 37, 130, null], dn:false},
+
+  // 7.3ก(1)-1 ผลลัพธ์ด้านขีดความสามารถและอัตรากำลังบุคลากร
+  {c:"7.3ก(1)-1.1", g:"7.3ก(1)", s:"7.3", t:"จำนวนบุคลากรสายวิชาการทั้งหมด", u:"คน", tg:null, v:[null, 57, 55, 56], dn:false},
+  {c:"7.3ก(1)-1.2", g:"7.3ก(1)", s:"7.3", t:"ร้อยละบุคลากรสายวิชาการที่มีคุณวุฒิปริญญาเอก", u:"ร้อยละ", tg:null, v:[null, 42.11, 47.27, 44.64], dn:false},
+  {c:"7.3ก(1)-1.3", g:"7.3ก(1)", s:"7.3", t:"ร้อยละบุคลากรสายวิชาการที่มีตำแหน่งทางวิชาการ", u:"ร้อยละ", tg:null, v:[null, 45.61, 49.09, 48.21], dn:false},
+  {c:"7.3ก(1)-1.4", g:"7.3ก(1)", s:"7.3", t:"จำนวนบุคลากรสายวิชาการระดับผู้ช่วยศาสตราจารย์ (ผศ.)", u:"คน", tg:null, v:[null, 25, 26, 26], dn:false},
+  {c:"7.3ก(1)-1.5", g:"7.3ก(1)", s:"7.3", t:"จำนวนบุคลากรสายวิชาการระดับรองศาสตราจารย์ (รศ.)", u:"คน", tg:null, v:[null, 1, 1, 1], dn:false},
+  {c:"7.3ก(1)-1.6", g:"7.3ก(1)", s:"7.3", t:"จำนวนบุคลากรสายสนับสนุนที่เข้าสู่ตำแหน่งที่สูงขึ้น", u:"คน", tg:null, v:[null, null, null, 4], dn:false},
+
+  // 7.3ก(3)-1 ผลลัพธ์ด้านความผูกพันและการคงอยู่ของบุคลากร
+  {c:"7.3ก(3)-1.1", g:"7.3ก(3)", s:"7.3", t:"ค่าเฉลี่ยความผูกพันบุคลากรสายวิชาการ", u:"คะแนน", tg:4.00, v:[null, null, 4.29, null], dn:false},
+  {c:"7.3ก(3)-1.2", g:"7.3ก(3)", s:"7.3", t:"ค่าเฉลี่ยความผูกพันบุคลากรสายสนับสนุน", u:"คะแนน", tg:4.00, v:[null, null, 4.29, null], dn:false},
+  {c:"7.3ก(3)-1.3", g:"7.3ก(3)", s:"7.3", t:"จำนวนบุคลากรทั้งหมดของคณะ", u:"คน", tg:null, v:[79, 77, 76, 78], dn:false},
+  {c:"7.3ก(3)-1.4", g:"7.3ก(3)", s:"7.3", t:"อัตราการคงอยู่ของบุคลากรสายวิชาการ", u:"ร้อยละ", tg:90, v:[100.0, 100.0, 96.36, 100.0], dn:false},
+  {c:"7.3ก(3)-1.5", g:"7.3ก(3)", s:"7.3", t:"อัตราการคงอยู่ของบุคลากรสายสนับสนุน", u:"ร้อยละ", tg:90, v:[95.45, 100.0, 95.24, 100.0], dn:false},
+  {c:"7.3ก(3)-1.6", g:"7.3ก(3)", s:"7.3", t:"อัตราการลาออกของบุคลากรสายวิชาการ", u:"ร้อยละ", tg:0, v:[0.0, 0.0, 3.64, 0.0], dn:true},
+  {c:"7.3ก(3)-1.7", g:"7.3ก(3)", s:"7.3", t:"อัตราการลาออกของบุคลากรสายสนับสนุน", u:"ร้อยละ", tg:0, v:[4.55, 0.0, 4.76, 0.0], dn:true},
+
+  // 7.3ก(4)-1 ผลลัพธ์ด้านการพัฒนาบุคลากร
+  {c:"7.3ก(4)-1.1", g:"7.3ก(4)", s:"7.3", t:"จำนวนผู้สำเร็จการศึกษาระดับปริญญาเอกเพิ่มในปีนั้น", u:"คน", tg:1, v:[0, 0, 1, null], dn:false},
+  {c:"7.3ก(4)-1.2", g:"7.3ก(4)", s:"7.3", t:"จำนวนบุคลากรสายสนับสนุนได้รับตำแหน่งชำนาญการเพิ่มในปีนั้น", u:"คน", tg:1, v:[0, 0, 4, null], dn:false},
+  {c:"7.3ก(4)-1.3", g:"7.3ก(4)", s:"7.3", t:"จำนวนบุคลากรได้รับตำแหน่งทางวิชาการใหม่", u:"คน", tg:1, v:[1, 1, 2, null], dn:false},
+  {c:"7.3ก(4)-1.4", g:"7.3ก(4)", s:"7.3", t:"ร้อยละบุคลากรที่ได้รับการพัฒนาตามแผน TRED", u:"ร้อยละ", tg:100, v:[100, 100, 100, null], dn:false},
+
+  // 7.4ก(1)-1 ผลลัพธ์ด้านการนำองค์กร
+  {c:"7.4ก(1)-1.1", g:"7.4ก(1)", s:"7.4", t:"ร้อยละการรับรู้วิสัยทัศน์ พันธกิจ และค่านิยม", u:"ร้อยละ", tg:100, v:[100, 100, 100, 100], dn:false},
+  {c:"7.4ก(1)-1.2", g:"7.4ก(1)", s:"7.4", t:"ผลการประเมินคณบดี", u:"ร้อยละ", tg:80, v:[86.43, 80.78, 85.92, null], dn:false},
+  {c:"7.4ก(1)-1.3", g:"7.4ก(1)", s:"7.4", t:"จำนวนช่องทางการสื่อสารองค์กร", u:"ช่องทาง", tg:3, v:[4, 4, 5, null], dn:false},
+  {c:"7.4ก(1)-1.4", g:"7.4ก(1)", s:"7.4", t:"จำนวนสื่อประชาสัมพันธ์ในรูปแบบออนไลน์", u:"ชิ้น", tg:200, v:[180, 210, 250, null], dn:false},
+
+  // 7.4ก(2)-1 ผลลัพธ์ด้านการกำกับดูแลองค์กร
+  {c:"7.4ก(2)-1.1", g:"7.4ก(2)", s:"7.4", t:"ร้อยละการดำเนินงานตามแผนปฏิบัติราชการ", u:"ร้อยละ", tg:100, v:[100, 100, 100, 100], dn:false},
+  {c:"7.4ก(2)-1.2", g:"7.4ก(2)", s:"7.4", t:"ร้อยละการเบิกจ่ายงบประมาณตามแผน", u:"ร้อยละ", tg:90, v:[86.70, 56.11, 81.40, 89.59], dn:false},
+  {c:"7.4ก(2)-1.3", g:"7.4ก(2)", s:"7.4", t:"ร้อยละประเด็นความเสี่ยงที่ได้รับการจัดการตามแผน", u:"ร้อยละ", tg:100, v:[100, 100, 100, 100], dn:false},
+
+  // 7.4ก(3)-1 ผลลัพธ์ด้านกฎหมาย กฎระเบียบ ข้อบังคับ และการรับรองคุณภาพ
+  {c:"7.4ก(3)-1.1", g:"7.4ก(3)", s:"7.4", t:"ร้อยละการปฏิบัติตามกฎหมาย/ระเบียบที่เกี่ยวข้อง", u:"ร้อยละ", tg:100, v:[100, 100, 100, null], dn:false},
+  {c:"7.4ก(3)-1.2", g:"7.4ก(3)", s:"7.4", t:"ร้อยละหลักสูตรที่ผ่านการประเมินคุณภาพตามเกณฑ์", u:"ร้อยละ", tg:100, v:[100, 100, 100, null], dn:false},
+  {c:"7.4ก(3)-1.3", g:"7.4ก(3)", s:"7.4", t:"จำนวนประเด็นที่ควรปรับปรุง (AFI) จากการประเมินคุณภาพของหลักสูตร", u:"ประเด็น", tg:0, v:[56, 49, 174, null], dn:true},
+  {c:"7.4ก(3)-1.4", g:"7.4ก(3)", s:"7.4", t:"ร้อยละประเด็นที่ควรปรับปรุง (AFI) ที่ได้รับการดำเนินการปรับปรุง", u:"ร้อยละ", tg:100, v:[100, 100, 100, null], dn:false},
+
+  // 7.4ก(4)-1 & 7.4ก(5)-1 ผลลัพธ์ด้านจริยธรรมและการสร้างประโยชน์ให้สังคม
+  {c:"7.4ก(4)-1.1", g:"7.4ก(4)", s:"7.4", t:"ร้อยละการขอจริยธรรมในมนุษย์ (โครงการวิจัยทุน FF)", u:"ร้อยละ", tg:100, v:[null, 100, 100, 100], dn:false},
+  {c:"7.4ก(4)-1.2", g:"7.4ก(4)", s:"7.4", t:"ร้อยละการขอจริยธรรมในมนุษย์ (โครงการวิจัยทุน SF)", u:"ร้อยละ", tg:100, v:[null, 100, 100, 100], dn:false},
+  {c:"7.4ก(5)-1.1", g:"7.4ก(5)", s:"7.4", t:"จำนวนโครงการวิจัย/บริการวิชาการที่เกิดการใช้ประโยชน์", u:"โครงการ", tg:null, v:[2, 12, 11, 9], dn:false},
+  {c:"7.4ก(5)-1.2", g:"7.4ก(5)", s:"7.4", t:"จำนวนชุมชน/หน่วยงานที่ได้รับประโยชน์จากโครงการ", u:"แห่ง", tg:null, v:[10, 41, 24, 17], dn:false},
+  {c:"7.4ก(5)-1.3", g:"7.4ก(5)", s:"7.4", t:"จำนวนผู้ได้รับประโยชน์จากโครงการบริการวิชาการ/วิจัย", u:"คน", tg:null, v:[260, 1220, 270, 270], dn:false},
+
+  // 7.5ก(1)-1 ผลลัพธ์ด้านงบประมาณและการเงิน
+  {c:"7.5ก(1)-1.1", g:"7.5ก(1)", s:"7.5", t:"งบประมาณที่ได้รับจัดสรรทั้งหมดของคณะ", u:"บาท", tg:null, v:[6883630, 14017220, 8394295, 5764965], dn:false},
+  {c:"7.5ก(1)-1.2", g:"7.5ก(1)", s:"7.5", t:"งบประมาณที่ใช้ไปจริงรวมทั้งหมด", u:"บาท", tg:null, v:[5968236.78, 7865676.77, 6832967.00, 5164896.00], dn:false},
+  {c:"7.5ก(1)-1.3", g:"7.5ก(1)", s:"7.5", t:"ร้อยละการเบิกจ่ายงบประมาณแผ่นดิน", u:"ร้อยละ", tg:100, v:[94.99, 55.03, 98.92, 96.99], dn:false},
+  {c:"7.5ก(1)-1.4", g:"7.5ก(1)", s:"7.5", t:"ร้อยละการเบิกจ่ายงบประมาณรายได้", u:"ร้อยละ", tg:90, v:[44.40, 84.07, 16.17, 46.43], dn:false},
+  {c:"7.5ก(1)-1.5", g:"7.5ก(1)", s:"7.5", t:"รายได้จากการบริการวิชาการเพื่อหารายได้", u:"บาท", tg:null, v:[120000, 210000, null, null], dn:false},
+  {c:"7.5ก(1)-1.6", g:"7.5ก(1)", s:"7.5", t:"รายได้จากการให้เช่าห้องประชุม/สถานที่", u:"บาท", tg:null, v:[null, null, 69000, 162000], dn:false},
+  {c:"7.5ก(1)-1.7", g:"7.5ก(1)", s:"7.5", t:"เงินทุนวิจัยจากแหล่งทุนภายใน", u:"บาท", tg:2000000, v:[2967462, 2054000, 1865000, 2844500], dn:false},
+  {c:"7.5ก(1)-1.8", g:"7.5ก(1)", s:"7.5", t:"เงินทุนวิจัยจากแหล่งทุนภายนอก", u:"บาท", tg:null, v:[5648050, 2334295.50, 3536977.50, null], dn:false},
+
+  // 7.5ก(2)-1 ผลลัพธ์ด้านตลาด
+  {c:"7.5ก(2)-1.1", g:"7.5ก(2)", s:"7.5", t:"จำนวนผู้สมัครระดับปริญญาตรีภาคปกติ", u:"คน", tg:null, v:[584, 591, 559, null], dn:false},
+  {c:"7.5ก(2)-1.2", g:"7.5ก(2)", s:"7.5", t:"จำนวนผู้รายงานตัวเข้าศึกษา ระดับปริญญาตรีภาคปกติ", u:"คน", tg:null, v:[236, 253, 225, null], dn:false},
+  {c:"7.5ก(2)-1.3", g:"7.5ก(2)", s:"7.5", t:"ร้อยละของผู้สมัครที่ตัดสินใจเข้าศึกษาต่อระดับปริญญาตรีภาคปกติ", u:"ร้อยละ", tg:80, v:[40.41, 42.81, 40.25, null], dn:false},
+  {c:"7.5ก(2)-1.4", g:"7.5ก(2)", s:"7.5", t:"ร้อยละของนักศึกษาที่เข้าศึกษาจริงเทียบกับจำนวนเป้าหมาย (ปริญญาตรีภาคปกติ)", u:"ร้อยละ", tg:80, v:[52.44, 65.71, 51.72, null], dn:false},
+  {c:"7.5ก(2)-1.5", g:"7.5ก(2)", s:"7.5", t:"ร้อยละนักศึกษาแรกเข้ารวมเทียบเป้าหมายระดับคณะ", u:"ร้อยละ", tg:100, v:[95.0, 98.93, 103.21, 120.71], dn:false},
+  {c:"7.5ก(2)-1.6", g:"7.5ก(2)", s:"7.5", t:"อัตราการเติบโตของนักศึกษาแรกเข้าจากปีก่อน", u:"ร้อยละ", tg:0, v:[null, 4.14, 4.33, 16.96], dn:false}
+];
+
+const SEC_NAMES = {
+  "7.1": "7.1 ผลลัพธ์ด้านการเรียนรู้และกระบวนการ",
+  "7.2": "7.2 ผลลัพธ์ด้านผู้เรียนและลูกค้า",
+  "7.3": "7.3 ผลลัพธ์ด้านบุคลากร",
+  "7.4": "7.4 ผลลัพธ์ด้านการนำองค์กรและธรรมาภิบาล",
+  "7.5": "7.5 ผลลัพธ์ด้านงบประมาณ การตลาด และยุทธศาสตร์"
+};
+
+// ชุดสีแท่งกราฟ Multi-color สไตล์เดียวกับภาพตัวอย่าง (ฟ้า, เขียวอมฟ้า, ส้มอำพัน, ม่วงไวโอเล็ต)
+const BAR_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'];
+
+const num = v => typeof v === 'number' && !isNaN(v);
+
+function fmt(v) {
+  if (!num(v)) return v == null ? 'n/a' : v;
+  const a = Math.abs(v);
+  if (a >= 1e6) return (v / 1e6).toFixed(2).replace(/\.00$/, '') + 'M';
+  if (Number.isInteger(v)) return v.toLocaleString('en-US');
+  return (+v.toFixed(2)).toLocaleString('en-US');
+}
+
+function nice(x) {
+  if (x <= 0) return 1;
+  const e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e;
+}
+
+// หาค่าปีล่าสุดที่มีข้อมูล (ไม่ใช่ null)
+function latestInfo(d) {
+  for (let i = d.v.length - 1; i >= 0; i--) {
+    if (d.v[i] !== null && d.v[i] !== undefined) {
+      return { val: d.v[i], yr: YR[i], idx: i };
+    }
+  }
+  return { val: null, yr: '-', idx: -1 };
+}
+
+function prevInfo(d, latestIdx) {
+  for (let i = latestIdx - 1; i >= 0; i--) {
+    if (d.v[i] !== null && d.v[i] !== undefined) {
+      return { val: d.v[i], yr: YR[i], idx: i };
+    }
+  }
+  return null;
+}
+
+function status(d) {
+  const lat = latestInfo(d).val;
+  if (num(d.tg) && num(lat)) {
+    return (d.dn ? lat <= d.tg : lat >= d.tg) ? 'ok' : 'no';
+  }
+  if (typeof d.tg === 'string' && typeof lat === 'string') {
+    return lat === d.tg ? 'ok' : 'no';
+  }
+  return 'na';
+}
+
+D.forEach(d => {
+  d.s2 = status(d);
+  d.lat = latestInfo(d);
+});
+
+function chart(d) {
+  const W = 360, H = 205, L = 48, R = 312, T = 34, B = 152, sw = (R - L) / 4;
+  const cx = i => L + sw * (i + 0.5);
+  const vals = d.v.filter(num), tg = num(d.tg) ? d.tg : null;
+  const all = vals.concat(tg == null ? [] : [tg]);
+  let hi = nice(Math.max(0, ...all) * 1.18 || 1);
+  let lo = Math.min(0, ...all) < 0 ? -nice(-Math.min(...all) * 1.15) : 0;
+  const y = v => B - (v - lo) / (hi - lo) * (B - T);
+
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${d.c}" font-family="Sarabun, sans-serif">`;
+  
+  // เส้น Grid แนวนอน
+  [lo, (lo + hi) / 2, hi].filter((v, i, a) => a.indexOf(v) === i).forEach(t => {
+    s += `<line x1="${L}" x2="${R}" y1="${y(t)}" y2="${y(t)}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    s += `<text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="10.5" fill="#64748b">${fmt(t)}</text>`;
+  });
+  s += `<line x1="${L}" x2="${R}" y1="${y(0)}" y2="${y(0)}" stroke="#94a3b8"/>`;
+
+  // แท่งกราฟ 4 ปี (2566-2569) ใช้สีสันตามชุดสีตัวอย่าง
+  d.v.forEach((v, i) => {
+    const x = cx(i);
+    if (num(v)) {
+      const y0 = y(0), y1 = y(v), top = Math.min(y0, y1), h = Math.abs(y0 - y1);
+      const isLatest = (i === d.lat.idx);
+      const fill = BAR_COLORS[i % BAR_COLORS.length];
+      const opacity = isLatest ? '1' : '0.78';
+      s += `<rect x="${x - 19}" y="${top}" width="38" height="${Math.max(h, 2)}" rx="5" fill="${fill}" fill-opacity="${opacity}"/>`;
+      s += `<text x="${x}" y="${v >= 0 ? top - 5 : top + h + 13}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">${fmt(v)}</text>`;
+    } else {
+      s += `<text x="${x}" y="${y(0) - 6}" text-anchor="middle" font-size="10.5" fill="#94a3b8">N/A</text>`;
+    }
+    s += `<text x="${x}" y="${B + 18}" text-anchor="middle" font-size="11.5" font-weight="${i === d.lat.idx ? '700' : '500'}" fill="${i === d.lat.idx ? '#5850b8' : '#475569'}">${YR[i]}</text>`;
+  });
+
+  // เส้นเป้าหมาย (Target) สีส้ม/แดงปะการัง
+  if (tg != null) {
+    const ty = y(tg);
+    s += `<line x1="${L}" x2="${R}" y1="${ty}" y2="${ty}" stroke="#f43f5e" stroke-width="2.2" stroke-dasharray="5,3"/>`;
+    [0, 1, 2, 3].forEach(i => {
+      s += `<circle cx="${cx(i)}" cy="${ty}" r="3.5" fill="#f43f5e" stroke="#fff" stroke-width="1.2"/>`;
+    });
+    s += `<rect x="${R + 3}" y="${ty - 9}" width="42" height="18" rx="4" fill="#fff1f2" stroke="#fecdd3"/>`;
+    s += `<text x="${R + 24}" y="${ty + 3.5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e11d48">${fmt(tg)}</text>`;
+  }
+
+  // Legend ด้านล่าง
+  s += `<text x="6" y="${H - 7}" font-size="10.5" fill="#64748b">ปี พ.ศ.</text>`;
+  YR.forEach((yr, idx) => {
+    const lx = 58 + idx * 52;
+    s += `<rect x="${lx}" y="${H - 16}" width="10" height="10" rx="2" fill="${BAR_COLORS[idx]}"/>`;
+    s += `<text x="${lx + 13}" y="${H - 7}" font-size="10.5" fill="#475569">${yr}</text>`;
+  });
+  if (tg != null) {
+    s += `<line x1="272" x2="290" y1="${H - 11}" y2="${H - 11}" stroke="#f43f5e" stroke-width="2.2" stroke-dasharray="4,2"/>`;
+    s += `<text x="294" y="${H - 7}" font-size="10.5" font-weight="700" fill="#e11d48">เป้าหมาย</text>`;
+  }
+  s += `</svg>`;
+  return s;
+}
+
+function textChart(d) {
+  return `<div class="chips">${d.v.map((v, i) => {
+    let cls = 'neu';
+    if (v != null) cls = (v === d.tg) ? '' : 'bad';
+    return `<div class="chip ${cls}">${v == null ? 'N/A' : v}<small>ปี ${YR[i]}</small></div>`;
+  }).join('')}</div>`;
+}
+
+function card(d) {
+  const isT = d.v.some(v => typeof v === 'string');
+  const st = d.s2;
+  const pl = { ok: 'บรรลุเป้า', no: 'ไม่บรรลุเป้า', na: 'ไม่มีเป้าตัวเลข' }[st];
+  
+  let dl = `ผลล่าสุดปี ${d.lat.yr}`;
+  const prv = prevInfo(d, d.lat.idx);
+  if (num(d.lat.val) && prv && num(prv.val)) {
+    const diff = d.lat.val - prv.val;
+    const arrow = diff > 0 ? '▲' : diff < 0 ? '▼' : '■';
+    dl = `${arrow} ${fmt(Math.abs(+diff.toFixed(2)))} จากปี ${prv.yr}`;
+  }
+
+  return `
+  <div class="card" data-s="${st}">
+    <div class="ch">
+      <div class="ch-top">
+        <em>${d.c}</em>
+        <span class="ch-sub">กลุ่ม ${d.g} · ปีล่าสุด ${d.lat.yr}</span>
+      </div>
+      <div>${d.t}</div>
+    </div>
+    <div class="cb">
+      <div class="good ${d.dn ? 'dn' : ''}">${d.dn ? '▼' : '▲'}<br>Good</div>
+      ${isT ? textChart(d) : chart(d)}
+    </div>
+    <div class="meta">
+      <span>หน่วย: <strong>${d.u || '-'}</strong> · ${dl}</span>
+      <span class="pill p-${st}">${pl}</span>
+    </div>
+  </div>`;
+}
+
+let sec = 'ALL';
+let currentView = 'card';
+
+function setView(v) {
+  currentView = v;
+  document.getElementById('btnCard').classList.toggle('on', v === 'card');
+  document.getElementById('btnTable').classList.toggle('on', v === 'table');
+  document.getElementById('grid').style.display = v === 'card' ? 'grid' : 'none';
+  document.getElementById('tableWrap').style.display = v === 'table' ? 'block' : 'none';
+  draw();
+}
+
+function renderTable(list) {
+  const wrap = document.getElementById('tableWrap');
+  if (!list.length) {
+    wrap.innerHTML = '<p style="padding:20px;text-align:center;">ไม่พบตัวชี้วัดตามเงื่อนไขที่เลือก</p>';
+    return;
+  }
+  const rows = list.map(d => {
+    const pl = { ok: 'บรรลุเป้า', no: 'ไม่บรรลุเป้า', na: 'ไม่มีเป้า' }[d.s2];
+    return `<tr>
+      <td><strong>${d.c}</strong></td>
+      <td>${d.t}</td>
+      <td>${d.u || '-'}</td>
+      <td class="num-col">${d.tg != null ? fmt(d.tg) : '-'}</td>
+      <td class="num-col">${d.v[0] != null ? fmt(d.v[0]) : '-'}</td>
+      <td class="num-col">${d.v[1] != null ? fmt(d.v[1]) : '-'}</td>
+      <td class="num-col">${d.v[2] != null ? fmt(d.v[2]) : '-'}</td>
+      <td class="num-col">${d.v[3] != null ? fmt(d.v[3]) : '-'}</td>
+      <td><span class="pill p-${d.s2}">${pl}</span></td>
+    </tr>`;
+  }).join('');
+
+  wrap.innerHTML = `<table>
+    <thead>
+      <tr>
+        <th>รหัส</th>
+        <th>ชื่อตัวชี้วัดผลลัพธ์</th>
+        <th>หน่วยนับ</th>
+        <th style="text-align:right">ค่าเป้าหมาย</th>
+        <th style="text-align:right">2566</th>
+        <th style="text-align:right">2567</th>
+        <th style="text-align:right">2568</th>
+        <th style="text-align:right">2569</th>
+        <th>สถานะล่าสุด</th>
+      </tr>
+    </thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+function selectSection(s) {
+  sec = s;
+  document.querySelectorAll('#tabs .tab').forEach(b => b.classList.toggle('on', b.dataset.sec === s));
+  document.querySelectorAll('#sideNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === s));
+  draw();
+}
+
+function draw() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const st = document.getElementById('st').value;
+  const sg = document.getElementById('subGroup').value;
+
+  const L = D.filter(d =>
+    (sec === 'ALL' || d.s === sec) &&
+    (!st || d.s2 === st) &&
+    (!sg || d.g === sg) &&
+    (!q || (d.c + ' ' + d.t + ' ' + d.g).toLowerCase().includes(q))
+  );
+
+  if (currentView === 'card') {
+    document.getElementById('grid').innerHTML = L.map(card).join('') || '<p style="grid-column:1/-1;text-align:center;padding:30px;background:#fff;border-radius:14px;">ไม่พบตัวชี้วัดตามเงื่อนไขที่ค้นหา</p>';
+  } else {
+    renderTable(L);
+  }
+}
+
+function init() {
+  const n = k => D.filter(d => d.s2 === k).length;
+  const secs = [...new Set(D.map(d => d.s))];
+  const groups = [...new Set(D.map(d => d.g))];
+  const eva = n('ok') + n('no');
+  const pct = eva ? Math.round(n('ok') / eva * 100) + '%' : '-';
+
+  const kCard = (cls, title, val, sub) => `
+    <div class="k ${cls}">
+      <div class="k-title">${title}</div>
+      <b>${val}</b>
+      <div class="k-sub">${sub}</div>
+    </div>`;
+
+  document.getElementById('kpis').innerHTML =
+    kCard('', 'ตัวชี้วัดทั้งหมด (หมวด 7)', D.length, 'ครอบคลุมหัวข้อ 7.1 – 7.5') +
+    kCard('teal', 'บรรลุเป้าหมาย', n('ok'), 'เทียบผลปีล่าสุดที่มีข้อมูล') +
+    kCard('coral', 'ไม่บรรลุเป้าหมาย', n('no'), 'ต้องติดตามและพัฒนาต่อ') +
+    kCard('amber', 'ไม่มีค่าเป้าหมายตัวเลข', n('na'), 'ตัวชี้วัดเชิงข้อมูลพื้นฐาน') +
+    kCard('purple', 'อัตราการบรรลุเป้าหมาย', pct, `จากตัวชี้วัดที่มีเป้าหมาย ${eva} รายการ`);
+
+  const tb = document.getElementById('tabs');
+  const sn = document.getElementById('sideNav');
+
+  [['ALL', 'ทั้งหมด', 'ทุกหมวด 7.1–7.5']].concat(secs.map(s => [s, 'หมวด ' + s, SEC_NAMES[s]])).forEach(([s, shortLabel, fullLabel]) => {
+    const sub = D.filter(d => s === 'ALL' || d.s === s);
+    const ok = sub.filter(d => d.s2 === 'ok').length;
+    const ev = sub.filter(d => d.s2 !== 'na').length;
+
+    // Top pill tab
+    const b = document.createElement('button');
+    b.className = 'tab' + (s === sec ? ' on' : '');
+    b.dataset.sec = s;
+    b.innerHTML = `${shortLabel}<small>(${ok}/${ev})</small>`;
+    b.onclick = () => selectSection(s);
+    tb.appendChild(b);
+
+    // Sidebar nav button
+    const sb = document.createElement('button');
+    sb.className = 'nav-btn' + (s === sec ? ' active' : '');
+    sb.dataset.sec = s;
+    sb.innerHTML = `<span>${s === 'ALL' ? '📊 แดชบอร์ดภาพรวม' : '📁 ' + fullLabel}</span><span class="badge">${sub.length}</span>`;
+    sb.onclick = () => selectSection(s);
+    sn.appendChild(sb);
+  });
+
+  // Populate Sub-group dropdown
+  const sgSel = document.getElementById('subGroup');
+  groups.forEach(g => {
+    const opt = document.createElement('option');
+    opt.value = g;
+    opt.textContent = `หัวข้อย่อย ${g}`;
+    sgSel.appendChild(opt);
+  });
+
+  document.getElementById('q').oninput = draw;
+  document.getElementById('st').onchange = (e) => {
+    document.getElementById('sideStatus').value = e.target.value;
+    draw();
+  };
+  document.getElementById('sideStatus').onchange = (e) => {
+    document.getElementById('st').value = e.target.value;
+    draw();
+  };
+  sgSel.onchange = draw;
+
+  draw();
+}
+
+init();
+</script>
+</body>
+</html>
